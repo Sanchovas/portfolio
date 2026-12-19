@@ -6,16 +6,33 @@
     <meta name="theme-color" content="#F9F8F6" />
     <meta
       name="description"
-      content="Александр — вайбкодер. Создаю сайты и лендинги для компаний в нишах ремонта квартир и изготовления мебели и кухонь на заказ. Запуск за 3–5 дней."
+      content="Александр — частный разработчик. Создаю сайты и лендинги для компаний в нишах ремонта квартир и изготовления мебели и кухонь на заказ. Запуск за 3–5 дней."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:title" content="Александр — сайты для ремонта и мебели за 3–5 дней" />
     <meta
       property="og:description"
-      content="Вайбкодер: сайты и лендинги для компаний в нишах ремонта квартир и мебели на заказ. AI-подход, прямая работа, заявки в Telegram."
+      content="Александр — частный разработчик. Создаю сайты и лендинги для компаний в нишах ремонта квартир и изготовления мебели и кухонь на заказ. Запуск за 3–5 дней."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('portfolio-theme');
+          if (!theme) {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          if (theme === 'dark') document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = theme;
+
+          var lang = localStorage.getItem('portfolio-lang');
+          if (lang === 'ru' || lang === 'en') document.documentElement.lang = lang;
+        } catch (error) {
+          /* no-op */
+        }
+      })();
+    </script>
     <title>Александр — сайты для ремонта и мебели за 3–5 дней</title>
   </head>
   <body>

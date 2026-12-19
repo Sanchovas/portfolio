@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#1C1B1A"/>
-  <rect x="46" y="0" width="18" height="18" fill="#C86D44"/>
-  <path d="M14 50 28.2 14h7.6L50 50h-8.4l-3.2-8.8H25.4L22.2 50H14Zm13.8-15.6h8.2L31.9 22 27.8 34.4Z" fill="#F9F8F6"/>
+<svg width="1000" height="1000" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1000" height="1000" rx="140" fill="#141414"/>
+  <g transform="translate(520, 525)">
+    <text x="-185" y="0" text-anchor="middle" dominant-baseline="middle" font-family="'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace" font-weight="800" font-size="400" letter-spacing="-20" fill="#FFFFFF">MA</text>
+    <text x="135" y="-15" text-anchor="middle" dominant-baseline="middle" font-family="'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace" font-weight="800" font-size="400" letter-spacing="-75" fill="#D95D39">\\</text>
+  </g>
 </svg>

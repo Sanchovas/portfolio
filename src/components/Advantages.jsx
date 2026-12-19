@@ -1,8 +1,18 @@
-import { ArrowUpRight, Check, CheckCheck, Send, UserRound, X, Zap } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Check,
+  CheckCheck,
+  ChevronLeft,
+  MoreVertical,
+  Search,
+  Send,
+  UserRound,
+  X,
+  Zap,
+} from 'lucide-react';
+import { useApp } from '../lib/app-context';
 import Reveal from './Reveal';
 import SectionLabel from './SectionLabel';
-
-const SPRINT_STEPS = ['Бриф', 'Прототип', 'Дизайн', 'Сборка', 'Запуск'];
 
 function CardHeader({ index, title, icon: Icon }) {
   return (
@@ -10,28 +20,109 @@ function CardHeader({ index, title, icon: Icon }) {
       <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent-dark">
         {index} / {title}
       </span>
-      <span className="grid h-10 w-10 shrink-0 place-items-center border border-line bg-canvas text-ink transition-colors duration-300 group-hover:border-accent group-hover:bg-accent">
+      <span className="grid h-10 w-10 shrink-0 place-items-center border border-line bg-canvas text-ink transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-[#1c1b1a]">
         <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
       </span>
     </div>
   );
 }
 
+function TelegramChat() {
+  const { t } = useApp();
+  const tg = t.telegram;
+  const msg = tg.message;
+
+  return (
+    <div className="relative mt-5 w-full max-w-[420px] lg:mt-2">
+      <div
+        role="group"
+        aria-label={tg.windowAria}
+        className="tg-window overflow-hidden rounded-[14px] shadow-[0_30px_60px_-30px_rgba(16,35,47,0.55)]"
+      >
+        {/* Шапка чата */}
+        <div className="tg-header flex items-center gap-2.5 px-3 py-2.5">
+          <ChevronLeft
+            size={18}
+            strokeWidth={2.2}
+            className="tg-icon -ml-0.5 shrink-0"
+            aria-hidden="true"
+          />
+          <span className="tg-avatar relative grid h-9 w-9 shrink-0 place-items-center rounded-full">
+            <Send size={15} aria-hidden="true" />
+            <span
+              className="tg-online absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full"
+              aria-hidden="true"
+            />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-[13.5px] font-semibold leading-tight">{tg.chatName}</p>
+            <p className="tg-header-sub mt-0.5 text-[11px] leading-none">{tg.botLabel}</p>
+          </div>
+          <Search size={17} className="tg-icon shrink-0" aria-hidden="true" />
+          <MoreVertical size={17} className="tg-icon -mr-0.5 shrink-0" aria-hidden="true" />
+        </div>
+
+        {/* Фон чата */}
+        <div className="tg-chat px-3 pb-4 pt-3.5 sm:px-4">
+          <div className="flex justify-center">
+            <span className="tg-date-pill">{tg.today}</span>
+          </div>
+
+          <div className="mt-4 flex items-end gap-2">
+            <div className="tg-bubble max-w-[92%] rounded-[12px] rounded-tl-none px-3.5 pb-1.5 pt-2.5">
+              <p className="tg-bubble-title font-mono text-[9px] uppercase tracking-[0.13em]">
+                {msg.title}
+              </p>
+              <dl className="mt-1.5 space-y-0.5 text-[12.5px] leading-[1.5]">
+                {msg.rows.map((row) => (
+                  <div key={row.label} className="flex flex-wrap gap-x-1.5">
+                    <dt className="tg-label shrink-0">{row.label}:</dt>
+                    <dd className={`font-medium${row.mono ? ' font-mono tabular-nums' : ''}`}>
+                      {row.value}
+                    </dd>
+                  </div>
+                ))}
+                <div className="!mt-2 flex flex-wrap items-baseline gap-x-1.5 border-t border-black/[0.08] pt-1.5 dark:border-white/10">
+                  <dt className="tg-label shrink-0">{msg.totalLabel}:</dt>
+                  <dd className="text-[14px] font-semibold text-accent">{msg.totalValue}</dd>
+                </div>
+              </dl>
+              <div className="mt-1 flex items-center justify-end gap-1">
+                <span className="tg-time">{tg.time}</span>
+                <CheckCheck size={14} strokeWidth={2.2} className="tg-ticks" aria-hidden="true" />
+              </div>
+            </div>
+          </div>
+
+          <p className="tg-muted mt-3 pl-1 font-mono text-[9px] uppercase tracking-[0.12em]">
+            {tg.delivered}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-4 flex items-center justify-between gap-3 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+        <span>{tg.source}</span>
+        <span className="hidden sm:inline">{tg.recipient}</span>
+      </div>
+    </div>
+  );
+}
+
 export default function Advantages() {
+  const { t } = useApp();
+  const a = t.advantages;
+
   return (
     <section id="advantages" className="py-20 sm:py-24 lg:py-28">
       <div className="wrap">
         <Reveal>
-          <SectionLabel index="01">Преимущества</SectionLabel>
+          <SectionLabel index="01">{a.label}</SectionLabel>
           <div className="mt-6 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
             <h2 className="max-w-[46rem] text-[clamp(2rem,4.4vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-ink lg:col-span-8">
-              Быстро, напрямую
-              <br className="hidden sm:block" /> и с заявками в Telegram.
+              {a.title1}
+              <br className="hidden sm:block" /> {a.title2}
             </h2>
-            <p className="text-[15px] leading-[1.65] text-muted lg:col-span-4 lg:pb-1.5">
-              Без бюрократии студий и долгих согласований. Вы общаетесь напрямую с тем, кто делает
-              сайт.
-            </p>
+            <p className="text-[15px] leading-[1.65] text-muted lg:col-span-4 lg:pb-1.5">{a.intro}</p>
           </div>
         </Reveal>
 
@@ -39,23 +130,22 @@ export default function Advantages() {
           {/* Скорость */}
           <Reveal className="lg:col-span-7">
             <article className="lift group flex h-full flex-col overflow-hidden rounded-[4px] border border-line bg-paper p-6 sm:p-8 lg:p-9">
-              <CardHeader index="01" title="Скорость" icon={Zap} />
+              <CardHeader index="01" title={a.speed.tag} icon={Zap} />
 
               <h3 className="mt-9 text-[clamp(1.65rem,2.8vw,2.15rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-ink">
-                Скорость 3–5 дней
+                {a.speed.heading}
               </h3>
               <p className="mt-3 max-w-[32rem] text-[15px] leading-[1.65] text-muted">
-                От брифа до сайта в браузере. AI закрывает рутину, а я отвечаю за структуру, дизайн и
-                запуск.
+                {a.speed.text}
               </p>
 
               <div className="mt-auto pt-9">
                 <div className="flex items-center justify-between gap-3 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
-                  <span>Спринт / 5 шагов</span>
-                  <span className="text-accent-dark">3–5 дней</span>
+                  <span>{a.speed.sprintLabel}</span>
+                  <span className="text-accent-dark">{a.speed.sprintValue}</span>
                 </div>
-                <ol className="mt-3 grid grid-cols-5 gap-1.5 sm:gap-2">
-                  {SPRINT_STEPS.map((step, index) => (
+                <ol className="mt-3 grid grid-cols-3 gap-1.5 sm:grid-cols-5 sm:gap-2">
+                  {a.speed.steps.map((step, index) => (
                     <li
                       key={step}
                       className="border border-line bg-canvas px-1.5 pb-2.5 pt-2 sm:px-3 sm:pb-3.5 sm:pt-3"
@@ -67,7 +157,7 @@ export default function Advantages() {
                       <span className="mt-2.5 block font-mono text-[9px] leading-none text-muted">
                         0{index + 1}
                       </span>
-                      <span className="mt-1.5 block text-[10px] font-medium leading-tight text-ink sm:text-xs">
+                      <span className="mt-1.5 block text-[10px] font-medium leading-tight wrap-break-word text-ink sm:text-xs">
                         {step}
                       </span>
                     </li>
@@ -80,27 +170,24 @@ export default function Advantages() {
           {/* Прямая работа */}
           <Reveal className="lg:col-span-5" delay={90}>
             <article className="lift group flex h-full flex-col overflow-hidden rounded-[4px] border border-line bg-paper p-6 sm:p-8 lg:p-9">
-              <CardHeader index="02" title="Без посредников" icon={UserRound} />
+              <CardHeader index="02" title={a.direct.tag} icon={UserRound} />
 
               <h3 className="mt-9 text-[clamp(1.65rem,2.8vw,2.15rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-ink">
-                Прямая работа без наценок студий
+                {a.direct.heading}
               </h3>
-              <p className="mt-3 text-[15px] leading-[1.65] text-muted">
-                Вы общаетесь со мной, а не с менеджерами. Быстрые решения, честная стоимость и
-                никаких «передам в отдел».
-              </p>
+              <p className="mt-3 text-[15px] leading-[1.65] text-muted">{a.direct.text}</p>
 
               <div className="mt-auto pt-9">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-3 border border-line bg-canvas px-3.5 py-3">
                     <span className="text-[12px] leading-tight text-muted line-through decoration-accent/70 decoration-[1.5px] sm:text-[13px]">
-                      Студия → менеджер → подрядчик
+                      {a.direct.chainOld}
                     </span>
                     <X size={15} aria-hidden="true" className="shrink-0 text-muted-light" />
                   </div>
-                  <div className="flex items-center justify-between gap-3 bg-ink px-3.5 py-3 text-white">
+                  <div className="flex items-center justify-between gap-3 bg-ink px-3.5 py-3 text-canvas">
                     <span className="text-[12px] font-medium leading-tight sm:text-[13px]">
-                      Вы → Александр
+                      {a.direct.chainNew}
                     </span>
                     <ArrowUpRight
                       size={16}
@@ -110,7 +197,7 @@ export default function Advantages() {
                   </div>
                 </div>
                 <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.15em] text-muted">
-                  0 менеджеров · 0 наценок студий
+                  {a.direct.footnote}
                 </p>
               </div>
             </article>
@@ -121,24 +208,19 @@ export default function Advantages() {
             <article className="lift group overflow-hidden rounded-[4px] border border-line bg-paper">
               <div className="grid lg:grid-cols-12">
                 <div className="flex flex-col p-6 sm:p-8 lg:col-span-5 lg:p-10 xl:p-12">
-                  <CardHeader index="03" title="Автоматизация" icon={Send} />
+                  <CardHeader index="03" title={a.automation.tag} icon={Send} />
 
                   <h3 className="mt-9 text-[clamp(1.65rem,2.8vw,2.15rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-ink">
-                    Квизы и заявки — сразу в Telegram
+                    {a.automation.heading}
                   </h3>
                   <p className="mt-3 max-w-[28rem] text-[15px] leading-[1.65] text-muted">
-                    Подключаю квиз, форму или калькулятор. Каждая заявка мгновенно приходит в
-                    Telegram с данными клиента — без таблиц, почты и потерянных обращений.
+                    {a.automation.text}
                   </p>
 
                   <ul className="mt-6 space-y-2.5">
-                    {[
-                      'Квиз с расчётом стоимости',
-                      'Мгновенные уведомления в Telegram',
-                      'Все данные клиента — в одном сообщении',
-                    ].map((item) => (
+                    {a.automation.bullets.map((item) => (
                       <li key={item} className="flex items-start gap-2.5 text-[14px] text-ink">
-                        <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center bg-accent text-ink">
+                        <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center bg-accent text-[#1c1b1a]">
                           <Check size={11} strokeWidth={2.6} aria-hidden="true" />
                         </span>
                         {item}
@@ -147,79 +229,15 @@ export default function Advantages() {
                   </ul>
                 </div>
 
-                <div className="relative flex items-center justify-center overflow-hidden border-t border-line bg-[#F4F1EC] bg-drafting p-5 sm:p-8 lg:col-span-7 lg:border-l lg:border-t-0 lg:p-10">
+                <div className="relative flex items-center justify-center overflow-hidden border-t border-line bg-canvas bg-drafting p-5 sm:p-8 lg:col-span-7 lg:border-l lg:border-t-0 lg:p-10">
                   <span className="pointer-events-none absolute left-4 top-4 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
-                    Telegram / Bot
+                    {t.telegram.panelLabel}
                   </span>
                   <span className="pointer-events-none absolute right-4 top-4 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-light">
-                    Live
+                    {t.telegram.live}
                   </span>
 
-                  <div className="relative mt-5 w-full max-w-[440px] lg:mt-2">
-                    <div className="overflow-hidden rounded-[4px] border border-line bg-paper shadow-[0_24px_50px_-32px_rgba(28,27,26,0.35)]">
-                      <div className="flex items-center gap-3 border-b border-line px-4 py-3">
-                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent text-ink">
-                          <Send size={14} aria-hidden="true" />
-                        </span>
-                        <div className="min-w-0">
-                          <p className="truncate text-[13px] font-semibold leading-tight text-ink">
-                            Заявка с сайта
-                          </p>
-                          <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
-                            bot · только что
-                          </p>
-                        </div>
-                        <span className="ml-auto flex shrink-0 items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-accent-dark">
-                          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-                          new
-                        </span>
-                      </div>
-
-                      <div className="p-4 sm:p-5">
-                        <div className="max-w-[94%] rounded-[2px] border border-line bg-canvas p-3.5 sm:p-4">
-                          <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted">
-                            Кухня на заказ · квиз
-                          </p>
-                          <dl className="mt-3 space-y-2 text-[12.5px] leading-snug">
-                            <div className="flex items-start justify-between gap-4">
-                              <dt className="shrink-0 text-muted">Проект</dt>
-                              <dd className="text-right font-medium text-ink">
-                                Кухня 3,2 м, МДФ + эмаль
-                              </dd>
-                            </div>
-                            <div className="flex items-start justify-between gap-4">
-                              <dt className="shrink-0 text-muted">Опции</dt>
-                              <dd className="text-right font-medium text-ink">
-                                Кварцевая столешница
-                              </dd>
-                            </div>
-                            <div className="flex items-start justify-between gap-4">
-                              <dt className="shrink-0 text-muted">Клиент</dt>
-                              <dd className="text-right font-medium text-ink">
-                                Анна · заявка № 0142
-                              </dd>
-                            </div>
-                            <div className="flex items-baseline justify-between gap-4 border-t border-line pt-2.5">
-                              <dt className="shrink-0 text-muted">Расчёт</dt>
-                              <dd className="text-right font-semibold text-accent-dark">
-                                196 000 ₽
-                              </dd>
-                            </div>
-                          </dl>
-                        </div>
-
-                        <div className="mt-3 flex items-center gap-2 pl-1 font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
-                          <CheckCheck size={13} aria-hidden="true" className="text-accent-dark" />
-                          доставлено · 0,8 сек
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="mt-4 flex items-center justify-between gap-3 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
-                      <span>Источник: квиз на сайте</span>
-                      <span className="hidden sm:inline">Получатель: ваш Telegram</span>
-                    </div>
-                  </div>
+                  <TelegramChat />
                 </div>
               </div>
             </article>

@@ -1,38 +1,58 @@
 import { ArrowUpRight, Plus } from 'lucide-react';
-import { GITHUB_HANDLE, GITHUB_URL, TELEGRAM_URL } from '../lib/constants';
+import { useApp } from '../lib/app-context';
+import {
+  FORMA_KUHNI_CODE_URL,
+  FORMA_KUHNI_DEMO_URL,
+  GITHUB_HANDLE,
+  GITHUB_URL,
+  KONTUR_REMONT_CODE_URL,
+  KONTUR_REMONT_DEMO_URL,
+  TELEGRAM_URL,
+} from '../lib/constants';
 import { GithubIcon } from './icons';
 import Reveal from './Reveal';
 import SectionLabel from './SectionLabel';
 
 const TILE_XS = Array.from({ length: 14 }, (_, index) => 238 + index * 10);
+const tagStyle = 'border px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.13em]';
+const actionRow = 'mt-3 flex flex-wrap items-center gap-2';
+const actionButton = 'btn min-h-10 gap-1.5 px-2 py-2 font-mono text-[10px] uppercase tracking-[0.04em]';
+const cardLink = 'after:absolute after:inset-0 after:z-10 after:rounded-[inherit] focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-accent active:transform-none';
 
 function BrowserFrame({ url, children }) {
   return (
-    <div className="absolute inset-0 flex flex-col bg-sand transition-transform duration-700 ease-out-expo group-hover:scale-[1.02]">
-      <div className="flex h-8 shrink-0 items-center gap-2 border-b border-ink/10 bg-[#F8F6F2] px-3.5">
+    <div className="absolute inset-0 flex flex-col bg-sand">
+      <div className="flex h-[10%] shrink-0 items-center gap-2 border-b border-[#1c1b1a]/10 bg-[#F8F6F2] px-3.5">
         <span className="flex gap-1" aria-hidden="true">
-          <span className="h-1.5 w-1.5 rounded-full bg-ink/20" />
-          <span className="h-1.5 w-1.5 rounded-full bg-ink/20" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#1c1b1a]/20" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#1c1b1a]/20" />
           <span className="h-1.5 w-1.5 rounded-full bg-accent" />
         </span>
-        <span className="mx-auto flex h-4 max-w-[72%] items-center gap-1.5 rounded-full border border-ink/10 bg-white/80 px-3 font-mono text-[8px] leading-none tracking-[0.08em] text-ink/50">
+        <span className="mx-auto flex h-4 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#1c1b1a]/10 bg-white/80 px-3 font-mono text-[8px] leading-none tracking-[0.08em] text-[#1c1b1a]/50">
           <span className="h-1 w-1 rounded-full bg-accent/80" aria-hidden="true" />
           {url}
         </span>
         <span className="w-7" aria-hidden="true" />
       </div>
-      <div className="relative min-h-0 flex-1 overflow-hidden">{children}</div>
+      <div className="relative min-h-0 flex-1 overflow-hidden">
+        <div className="h-full origin-[65%_50%] transition-transform duration-700 ease-out-expo motion-safe:group-hover:scale-[1.08]">
+          {children}
+        </div>
+      </div>
     </div>
   );
 }
 
 function KitchenMockup() {
+  const { t, lang } = useApp();
+  const m = t.work.mockups.kitchen;
+  const titleSize = lang === 'en' ? 17.5 : 20;
+
   return (
-    <BrowserFrame url="kuhni.studio">
+    <BrowserFrame url="forma-kuhni">
       <svg
-        viewBox="0 0 400 250"
-        preserveAspectRatio="xMidYMid slice"
-        className="h-full w-full"
+        viewBox="0 12 400 225"
+        className="h-full w-full whitespace-nowrap"
         aria-hidden="true"
       >
         <rect width="400" height="250" fill="#EFE9E0" />
@@ -47,24 +67,38 @@ function KitchenMockup() {
           letterSpacing="1.2"
           fill="#9E4E2B"
         >
-          КУХНИ НА ЗАКАЗ
+          {m.badge}
         </text>
-        <text x="24" y="76" fontSize="20" fontWeight="600" letterSpacing="-0.8" fill="#1C1B1A">
-          Кухня, собранная
+        <text
+          x="24"
+          y="76"
+          fontSize={titleSize}
+          fontWeight="600"
+          letterSpacing="-0.8"
+          fill="#1C1B1A"
+        >
+          {m.line1}
         </text>
-        <text x="24" y="101" fontSize="20" fontWeight="600" letterSpacing="-0.8" fill="#1C1B1A">
-          под ваш интерьер.
+        <text
+          x="24"
+          y="101"
+          fontSize={titleSize}
+          fontWeight="600"
+          letterSpacing="-0.8"
+          fill="#1C1B1A"
+        >
+          {m.line2}
         </text>
         <text x="24" y="124" fontSize="9" fill="#67615B">
-          Проектируем, производим и
+          {m.sub1}
         </text>
         <text x="24" y="137" fontSize="9" fill="#67615B">
-          устанавливаем кухни под ключ.
+          {m.sub2}
         </text>
 
         <rect x="24" y="153" width="98" height="25" rx="1.5" fill="#C86D44" />
-        <text x="34" y="169" fontSize="8.2" fontWeight="600" fill="#1C1B1A">
-          Рассчитать кухню
+        <text x="30" y="169" fontSize="7.7" fontWeight="600" fill="#1C1B1A">
+          {m.cta}
         </text>
         <path
           d="M106 165.5h6m-2.2-2.2 2.2 2.2-2.2 2.2"
@@ -75,20 +109,20 @@ function KitchenMockup() {
           strokeLinejoin="round"
         />
         <text x="134" y="169" fontSize="8" fontWeight="500" fill="#1C1B1A">
-          Смотреть работы
+          {m.secondary}
         </text>
         <line x1="134" y1="172.5" x2="196" y2="172.5" stroke="#1C1B1A" strokeWidth="0.7" opacity="0.5" />
 
-        <line x1="24" y1="196" x2="196" y2="196" stroke="#D5CEC4" strokeWidth="0.8" />
+        <line x1="24" y1="187" x2="196" y2="187" stroke="#D5CEC4" strokeWidth="0.8" />
         <text
           x="24"
-          y="211"
+          y="201"
           className="font-mono"
           fontSize="6.2"
           letterSpacing="0.9"
           fill="#8B837A"
         >
-          01 — 03 / РЕАЛИЗОВАННЫЕ ПРОЕКТЫ
+          {m.caption}
         </text>
 
         {/* Правая колонка: чертёж кухни */}
@@ -199,12 +233,15 @@ function KitchenMockup() {
 }
 
 function RenovationMockup() {
+  const { t, lang } = useApp();
+  const m = t.work.mockups.renovation;
+  const titleSize = lang === 'en' ? 15 : 16;
+
   return (
-    <BrowserFrame url="remont.pod-klyuch">
+    <BrowserFrame url={m.url}>
       <svg
-        viewBox="0 0 400 250"
-        preserveAspectRatio="xMidYMid slice"
-        className="h-full w-full"
+        viewBox="0 12 400 225"
+        className="h-full w-full whitespace-nowrap"
         aria-hidden="true"
       >
         <rect width="400" height="250" fill="#E9E7E1" />
@@ -219,24 +256,31 @@ function RenovationMockup() {
           letterSpacing="1.2"
           fill="#9E4E2B"
         >
-          РЕМОНТ ПОД КЛЮЧ
+          {m.badge}
         </text>
-        <text x="24" y="76" fontSize="20" fontWeight="600" letterSpacing="-0.8" fill="#1C1B1A">
-          Ремонт без нервов
-        </text>
-        <text x="24" y="101" fontSize="20" fontWeight="600" letterSpacing="-0.8" fill="#1C1B1A">
-          и смет-сюрпризов.
-        </text>
+        {m.lines.map((line, lineIndex) => (
+          <text
+            key={line}
+            x="24"
+            y={66 + lineIndex * 18}
+            fontSize={titleSize}
+            fontWeight="600"
+            letterSpacing="-0.6"
+            fill="#1C1B1A"
+          >
+            {line}
+          </text>
+        ))}
         <text x="24" y="124" fontSize="9" fill="#67615B">
-          От идеи до новоселья: смета,
+          {m.sub1}
         </text>
         <text x="24" y="137" fontSize="9" fill="#67615B">
-          дизайн, работы и контроль.
+          {m.sub2}
         </text>
 
         <rect x="24" y="153" width="102" height="25" rx="1.5" fill="#1C1B1A" />
-        <text x="34" y="169" fontSize="8.2" fontWeight="600" fill="#F9F8F6">
-          Обсудить ремонт
+        <text x="30" y="169" fontSize="7.7" fontWeight="600" fill="#F9F8F6">
+          {m.cta}
         </text>
         <path
           d="M108 165.5h6m-2.2-2.2 2.2 2.2-2.2 2.2"
@@ -246,8 +290,8 @@ function RenovationMockup() {
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <text x="138" y="169" fontSize="8" fontWeight="500" fill="#1C1B1A">
-          Смотреть проекты
+        <text x="138" y="169" fontSize="7" fontWeight="500" fill="#1C1B1A">
+          {m.secondary}
         </text>
         <line x1="138" y1="172.5" x2="196" y2="172.5" stroke="#1C1B1A" strokeWidth="0.7" opacity="0.5" />
 
@@ -260,7 +304,7 @@ function RenovationMockup() {
           letterSpacing="0.9"
           fill="#7F7A72"
         >
-          01 — 04 / ЭТАПЫ РЕМОНТА
+          {m.caption}
         </text>
 
         {/* Правая колонка: план квартиры */}
@@ -403,7 +447,7 @@ function RenovationMockup() {
           letterSpacing="0.6"
           fill="#9E4E2B"
         >
-          8 400 ММ
+          {m.width}
         </text>
         <text
           x="387"
@@ -416,34 +460,34 @@ function RenovationMockup() {
           letterSpacing="0.6"
           fill="#9E4E2B"
         >
-          6 200 ММ
+          {m.height}
         </text>
       </svg>
     </BrowserFrame>
   );
 }
 
-function ProjectCard({ index, title, description, tags, status, url, children }) {
+function ProjectCard({ index, title, description, tags, status, badge = 'Concept', liveUrl, codeUrl, children }) {
+  const { t } = useApp();
+
   return (
-    <article className="lift group flex h-full flex-col overflow-hidden rounded-[4px] border border-line bg-paper">
-      <div className="relative aspect-[4/3] overflow-hidden border-b border-line">
+    <article className="lift group relative flex h-full flex-col overflow-hidden rounded-[4px] border border-line bg-paper">
+      <div className="relative aspect-[16/10] shrink-0 overflow-hidden border-b border-line">
         {children}
-        <span className="absolute bottom-3 left-3 z-10 bg-ink px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-white">
-          Landing / {index}
-        </span>
-        <span className="absolute bottom-3 right-3 z-10 border border-ink/10 bg-paper/90 px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-ink backdrop-blur-sm">
-          Concept
-        </span>
+      </div>
+      <div className="flex items-center justify-between gap-2 border-b border-line px-5 py-2 font-mono text-[9px] uppercase tracking-[0.14em] text-muted xl:px-7">
+        <span>Landing / {index}</span>
+        <span className="text-accent-dark">{badge}</span>
       </div>
 
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <ul className="flex flex-wrap gap-1.5" aria-label={`Теги проекта «${title}»`}>
+      <div className="flex flex-1 flex-col p-5 xl:p-7">
+        <ul className="flex flex-wrap gap-1.5" aria-label={t.work.tagsLabel}>
           {tags.map((tag, tagIndex) => (
             <li
               key={tag}
-              className={`border px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.13em] ${
+              className={`${tagStyle} ${
                 tagIndex === 0
-                  ? 'border-accent/30 bg-[#FBF2ED] text-accent-dark'
+                  ? 'border-accent/30 bg-accent/10 text-accent-dark'
                   : 'border-line bg-canvas text-muted'
               }`}
             >
@@ -458,20 +502,44 @@ function ProjectCard({ index, title, description, tags, status, url, children })
         <p className="mt-2.5 text-[15px] leading-[1.65] text-muted">{description}</p>
 
         <div className="mt-auto pt-6">
-          <div className="flex items-center justify-between gap-3 border-t border-line pt-4">
-            <span className="inline-flex items-center gap-2 font-mono text-[9px] uppercase leading-relaxed tracking-[0.14em] text-muted">
-              <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
-              </span>
-              {status}
+          <div className="flex items-center gap-2 border-t border-line pt-4 font-mono text-[9px] uppercase leading-relaxed tracking-[0.14em] text-muted">
+            <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
             </span>
-            <ArrowUpRight
-              size={17}
-              aria-hidden="true"
-              className="shrink-0 text-ink transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
-            />
+            {status}
           </div>
+          {liveUrl || codeUrl ? (
+            <div className={actionRow}>
+              {liveUrl ? (
+                <a
+                  href={liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${t.work.liveDemo} — ${title}`}
+                  className={`${actionButton} ${cardLink} btn-accent group/btn`}
+                >
+                  {t.work.liveDemo}
+                  <ArrowUpRight
+                    size={13}
+                    aria-hidden="true"
+                    className="transition-transform duration-300 ease-out-expo group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                  />
+                </a>
+              ) : null}
+              {codeUrl ? (
+                <a
+                  href={codeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${actionButton} btn-outline relative z-20`}
+                >
+                  <GithubIcon size={13} />
+                  {t.work.githubCode}
+                </a>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       </div>
     </article>
@@ -479,14 +547,18 @@ function ProjectCard({ index, title, description, tags, status, url, children })
 }
 
 function YourProjectCard() {
+  const { t } = useApp();
+  const slot = t.work.slot;
+  const [leadTag, ...restTags] = slot.tags;
+
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[4px] border border-ink bg-ink text-canvas transition-[transform,border-color,box-shadow] duration-500 ease-out-expo hover:-translate-y-[5px] hover:border-accent/70 hover:shadow-[0_28px_55px_-34px_rgba(28,27,26,0.55)]">
-      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-white/10 bg-drafting-dark bg-ink md:aspect-[16/7] lg:aspect-[4/3]">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-[4px] border border-white/15 bg-[#1C1B1A] text-[#F9F8F6] transition-[translate,border-color,box-shadow] duration-500 ease-out-expo hover:-translate-y-[5px] hover:border-accent/70 hover:shadow-[0_28px_55px_-34px_rgba(0,0,0,0.65)]">
+      <div className="relative flex aspect-[16/10] shrink-0 items-center justify-center overflow-hidden border-b border-white/10 bg-[#1C1B1A] bg-drafting-dark">
         <span className="absolute left-4 top-4 font-mono text-[9px] uppercase tracking-[0.16em] text-white/45">
-          Slot / 03
+          {slot.eyebrow}
         </span>
         <span className="absolute right-4 top-4 font-mono text-[9px] uppercase tracking-[0.16em] text-accent">
-          Свободно
+          {slot.free}
         </span>
 
         <div className="relative grid h-[48%] w-[46%] place-items-center border border-dashed border-white/25 transition-colors duration-500 group-hover:border-accent">
@@ -502,27 +574,24 @@ function YourProjectCard() {
             size={38}
             strokeWidth={1.1}
             aria-hidden="true"
-            className="text-accent transition-transform duration-500 ease-out-expo group-hover:rotate-90"
+            className="text-accent transition-transform duration-500 ease-out-expo motion-safe:group-hover:rotate-90"
           />
         </div>
-
-        <span className="absolute bottom-3 left-4 font-mono text-[9px] uppercase tracking-[0.15em] text-white/35">
-          Ремонт · Мебель · Ваша ниша
-        </span>
-        <span className="absolute bottom-3 right-4 font-mono text-[9px] uppercase tracking-[0.15em] text-white/35">
-          01 / 01
-        </span>
+      </div>
+      <div className="flex items-center justify-between gap-2 border-b border-white/10 px-5 py-2 font-mono text-[9px] uppercase tracking-[0.14em] text-white/45 xl:px-7">
+        <span>{slot.niche}</span>
+        <span>01 / 01</span>
       </div>
 
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <ul className="flex flex-wrap gap-1.5" aria-label="Теги проекта">
-          <li className="border border-accent/40 bg-accent/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.13em] text-accent">
-            Ваш проект
+      <div className="flex flex-1 flex-col p-5 xl:p-7">
+        <ul className="flex flex-wrap gap-1.5" aria-label={t.work.tagsLabel}>
+          <li className={`${tagStyle} border-accent/40 bg-accent/10 text-accent`}>
+            {leadTag}
           </li>
-          {['Лендинг', 'AI + ручная сборка'].map((tag) => (
+          {restTags.map((tag) => (
             <li
               key={tag}
-              className="border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.13em] text-white/60"
+              className={`${tagStyle} border-white/15 bg-white/[0.04] text-white/60`}
             >
               {tag}
             </li>
@@ -530,31 +599,28 @@ function YourProjectCard() {
         </ul>
 
         <h3 className="mt-4 text-[1.65rem] font-semibold leading-[1.08] tracking-[-0.035em] text-white">
-          Место для вашего проекта
+          {slot.title}
         </h3>
-        <p className="mt-2.5 text-[15px] leading-[1.65] text-white/60">
-          Сделаю сайт под вашу компанию, нишу и задачу. Покажу прототип до старта работ — правки
-          внесём до запуска.
-        </p>
+        <p className="mt-2.5 text-[15px] leading-[1.65] text-white/60">{slot.description}</p>
 
         <div className="mt-auto pt-6">
-          <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+          <p className="border-t border-white/10 pt-4 font-mono text-[9px] uppercase leading-relaxed tracking-[0.14em] text-white/55">
+            {slot.status}
+          </p>
+          <div className={actionRow}>
             <a
               href={TELEGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/link inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors duration-300 hover:text-white"
+              className={`${actionButton} ${cardLink} btn-ghost-light group/link`}
             >
-              Обсудить проект
+              {slot.cta}
               <ArrowUpRight
-                size={16}
+                size={13}
                 aria-hidden="true"
                 className="transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
               />
             </a>
-            <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/35">
-              Свободный слот
-            </span>
           </div>
         </div>
       </div>
@@ -563,31 +629,34 @@ function YourProjectCard() {
 }
 
 export default function Portfolio() {
+  const { t } = useApp();
+  const w = t.work;
+
   return (
-    <section id="work" className="border-t border-line py-20 sm:py-24 lg:py-28">
+    <section id="work" className="border-t border-line pt-20 sm:pt-24 lg:pt-28">
       <div className="wrap">
-        <Reveal>
-          <SectionLabel index="02">Работы</SectionLabel>
+        <Reveal className="mb-6">
+          <SectionLabel index="02">{w.label}</SectionLabel>
           <div className="mt-6 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
             <h2 className="max-w-[44rem] text-[clamp(2rem,4.4vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-ink lg:col-span-8">
-              Лендинги для ремонта
-              <br className="hidden sm:block" /> и мебели.
+              {w.title1}
+              <br className="hidden sm:block" /> {w.title2}
             </h2>
-            <p className="text-[15px] leading-[1.65] text-muted lg:col-span-4 lg:pb-1.5">
-              Сейчас в работе два нишевых лендинга — показываю их на этапе концепта. Третья карточка
-              свободна, и её можете занять вы.
-            </p>
+            <p className="text-[15px] leading-[1.65] text-muted lg:col-span-4 lg:pb-1.5">{w.intro}</p>
           </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-5">
+        <div className="mt-10 grid grid-cols-1 items-stretch gap-6 lg:mt-14 lg:grid-cols-3">
           <Reveal>
             <ProjectCard
               index="01"
-              title="Кухни на заказ"
-              description="Лендинг для производителя кухонь: портфолио, расчёт стоимости и заявка в Telegram."
-              tags={['Кухни на заказ', 'Лендинг', 'Калькулятор', 'Telegram']}
-              status="В разработке · скоро запуск"
+              title={w.card1.title}
+              description={w.card1.description}
+              tags={w.card1.tags}
+              status={w.statusDemoLive}
+              badge={w.badgeLive}
+              liveUrl={FORMA_KUHNI_DEMO_URL}
+              codeUrl={FORMA_KUHNI_CODE_URL}
             >
               <KitchenMockup />
             </ProjectCard>
@@ -596,24 +665,25 @@ export default function Portfolio() {
           <Reveal delay={90}>
             <ProjectCard
               index="02"
-              title="Ремонт под ключ"
-              description="Лендинг для строительной компании: этапы работ, смета и квиз на бесплатный замер."
-              tags={['Ремонт под ключ', 'Лендинг', 'Квиз', 'Telegram']}
-              status="В разработке · скоро запуск"
+              title={w.card2.title}
+              description={w.card2.description}
+              tags={w.card2.tags}
+              status={w.statusDemoLive}
+              badge={w.badgeLive}
+              liveUrl={KONTUR_REMONT_DEMO_URL}
+              codeUrl={KONTUR_REMONT_CODE_URL}
             >
               <RenovationMockup />
             </ProjectCard>
           </Reveal>
 
-          <Reveal delay={180} className="md:col-span-2 lg:col-span-1">
+          <Reveal delay={180}>
             <YourProjectCard />
           </Reveal>
         </div>
 
-        <Reveal className="mt-10 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm leading-relaxed text-muted">
-            Больше кода, экспериментов и проектов — в моём GitHub.
-          </p>
+        <Reveal className="mt-10 flex flex-col gap-4 border-t border-line py-5 sm:flex-row sm:items-center sm:justify-between sm:py-6">
+          <p className="text-sm leading-relaxed text-muted">{w.githubText}</p>
           <a
             href={GITHUB_URL}
             target="_blank"
