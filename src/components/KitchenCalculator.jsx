@@ -96,9 +96,9 @@ function DimensionH({ x1, x2, y, label, labelY }) {
         fill="var(--plan-dim)"
         stroke="none"
         className="font-mono"
-        fontSize="9.5"
+        fontSize="14"
         fontWeight="600"
-        letterSpacing="0.06em"
+        letterSpacing="0.05em"
       >
         {label}
       </text>
@@ -115,16 +115,16 @@ function DimensionV({ x, y1, y2, label }) {
       <line x1={x - 4} y1={y2} x2={x + 4} y2={y2} />
       {label ? (
         <text
-          x={x + 10}
+          x={x + 13}
           y={mid}
           textAnchor="middle"
-          transform={`rotate(-90 ${x + 10} ${mid})`}
+          transform={`rotate(-90 ${x + 13} ${mid})`}
           fill="var(--plan-dim)"
           stroke="none"
           className="font-mono"
-          fontSize="9.5"
+          fontSize="14"
           fontWeight="600"
-          letterSpacing="0.06em"
+          letterSpacing="0.05em"
         >
           {label}
         </text>
@@ -472,38 +472,20 @@ export default function KitchenCalculator() {
   };
 
   return (
-    <div className="relative mx-auto w-full max-w-[560px] lg:mx-0 lg:max-w-none">
-      <div
-        aria-hidden="true"
-        className="absolute -right-2.5 -top-2.5 hidden h-28 w-28 border-r border-t border-accent/70 sm:block"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -bottom-2.5 -left-2.5 hidden h-16 w-16 border-b border-l border-line-strong sm:block"
-      />
-
-      <div className="relative overflow-hidden rounded-[3px] border border-line bg-paper shadow-[0_36px_70px_-44px_rgba(28,27,26,0.35)]">
-        {/* Технический заголовок карточки */}
-        <div className="flex items-center justify-between gap-3 border-b border-line bg-canvas/70 px-4 py-3 sm:px-6">
-          <span className="flex min-w-0 items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-muted sm:text-[10px]">
-            <span className="h-1.5 w-1.5 shrink-0 bg-accent" aria-hidden="true" />
-            <span>{c.cardTitle}</span>
-          </span>
-          <span className="flex shrink-0 items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-ink sm:text-[10px]">
-            <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
-            </span>
-            {c.live}
-          </span>
+    <div>
+      <div className="border border-line-strong border-t-2 border-t-accent bg-paper">
+        <div className="px-4 pt-3.5 sm:px-5">
+          <p className="mono-label text-accent-dark">{c.demoLabel}</p>
+          <h2 className="mt-1 text-h3 text-ink">{c.cardTitle}</h2>
+          <p className="mt-1 text-small text-muted">{c.note}</p>
         </div>
 
-        <div className="p-4 sm:p-6">
+        <div className="p-4 sm:px-5">
           {/* Форма кухни */}
           <div
             role="group"
             aria-label={c.formAria}
-            className="grid grid-cols-3 gap-1.5 rounded-[2px] border border-line bg-canvas p-1"
+            className="grid grid-cols-3 gap-1.5 rounded-[2px] border border-line-interactive bg-canvas p-1"
           >
             {Object.keys(LAYOUTS).map((id) => {
               const active = id === layoutId;
@@ -513,9 +495,9 @@ export default function KitchenCalculator() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => selectLayout(id)}
-                  className={`flex h-9 items-center justify-center gap-1.5 rounded-[1px] px-1 text-[11px] font-medium leading-none transition-all duration-300 sm:text-xs ${
+                  className={`flex h-9 items-center justify-center gap-1.5 rounded-[1px] px-1 text-caption font-medium leading-none transition-colors duration-150 ease-out-expo xl:text-small ${
                     active
-                      ? 'bg-ink text-canvas shadow-[0_4px_10px_-6px_rgba(28,27,26,0.6)]'
+                      ? 'bg-ink text-canvas'
                       : 'text-muted hover:bg-paper hover:text-ink'
                   }`}
                 >
@@ -527,11 +509,11 @@ export default function KitchenCalculator() {
           </div>
 
           {/* Чертеж */}
-          <div className="plan-canvas relative mt-3.5 h-[156px] overflow-hidden rounded-[2px] border border-line bg-drafting sm:aspect-[440/168] sm:h-auto">
-            <span className="pointer-events-none absolute left-3 top-2.5 z-10 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+          <div className="plan-canvas relative mt-3 h-[132px] overflow-hidden rounded-[2px] bg-drafting">
+            <span className="mono-label pointer-events-none absolute left-3 top-2.5 z-10 text-muted">
               {c.planLabel}
             </span>
-            <span className="pointer-events-none absolute right-3 top-2.5 z-10 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-light">
+            <span className="mono-label pointer-events-none absolute right-3 top-2.5 z-10 text-muted">
               {c.scale}
             </span>
             <KitchenPlan
@@ -547,12 +529,12 @@ export default function KitchenCalculator() {
           </div>
 
           {/* Длина */}
-          <div className="mt-4">
+          <div className="mt-3">
             <div className="flex items-center justify-between gap-3">
-              <label htmlFor="kitchen-length" className="text-[13px] font-medium text-ink">
+              <label htmlFor="kitchen-length" className="text-small font-medium text-ink">
                 {sliderLabel}
               </label>
-              <span className="font-mono text-[11px] font-semibold tracking-[0.04em] text-accent-dark">
+              <span className="font-mono text-small font-semibold tabular-nums tracking-[0.02em] text-accent-dark">
                 {lengthLabel}
               </span>
             </div>
@@ -569,7 +551,7 @@ export default function KitchenCalculator() {
               aria-valuetext={`${formatLength(length)} ${c.ariaLength}`}
             />
             <div
-              className="mt-0.5 flex justify-between font-mono text-[9px] text-muted-light"
+              className="mono-label mt-0.5 flex justify-between text-muted"
               aria-hidden="true"
             >
               <span>
@@ -582,19 +564,19 @@ export default function KitchenCalculator() {
           </div>
 
           {/* Высота */}
-          <div className="mt-3.5">
+          <div className="mt-2.5">
             <div className="flex items-center justify-between gap-3">
-              <p id="height-label" className="text-[13px] font-medium text-ink">
+              <p id="height-label" className="text-small font-medium text-ink">
                 {c.heightLabel}
               </p>
-              <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
+              <span className="mono-label text-muted">
                 ×{height.multiplier === 1 ? '1.0' : height.multiplier.toFixed(2)}
               </span>
             </div>
             <div
               role="group"
               aria-labelledby="height-label"
-              className="mt-2 grid grid-cols-2 gap-1.5 rounded-[2px] border border-line bg-canvas p-1"
+              className="mt-1.5 grid grid-cols-2 gap-1.5 rounded-[2px] border border-line-interactive bg-canvas p-1"
             >
               {HEIGHTS.map((item) => {
                 const active = heightId === item.id;
@@ -604,9 +586,9 @@ export default function KitchenCalculator() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setHeightId(item.id)}
-                    className={`h-8 rounded-[1px] px-1 text-[11px] font-medium leading-none transition-all duration-300 sm:text-xs ${
+                    className={`h-8 rounded-[1px] px-1 text-caption font-medium leading-none transition-colors duration-150 ease-out-expo sm:text-small ${
                       active
-                        ? 'bg-ink text-canvas shadow-[0_4px_10px_-6px_rgba(28,27,26,0.6)]'
+                        ? 'bg-ink text-canvas'
                         : 'text-muted hover:bg-paper hover:text-ink'
                     }`}
                   >
@@ -618,14 +600,14 @@ export default function KitchenCalculator() {
           </div>
 
           {/* Фасады */}
-          <div className="mt-3.5">
-            <p id="facade-label" className="text-[13px] font-medium text-ink">
+          <div className="mt-2.5">
+            <p id="facade-label" className="text-small font-medium text-ink">
               {c.facadesLabel}
             </p>
             <div
               role="group"
               aria-labelledby="facade-label"
-              className="mt-2 grid grid-cols-3 gap-1.5"
+              className="mt-1.5 grid grid-cols-3 gap-1.5"
             >
               {FACADES.map((item) => {
                 const active = facadeId === item.id;
@@ -635,10 +617,10 @@ export default function KitchenCalculator() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setFacadeId(item.id)}
-                    className={`h-9 rounded-[1px] border px-1 text-[11px] font-medium transition-all duration-300 sm:text-xs ${
+                    className={`h-9 rounded-[1px] border px-1 text-caption font-medium transition-colors duration-150 ease-out-expo sm:text-small ${
                       active
                         ? 'border-ink bg-ink text-canvas'
-                        : 'border-line bg-paper text-muted hover:border-line-strong hover:text-ink'
+                        : 'border-line-interactive bg-paper text-muted hover:border-ink hover:text-ink'
                     }`}
                   >
                     {c.facades[item.id]}
@@ -649,7 +631,7 @@ export default function KitchenCalculator() {
           </div>
 
           {/* Опции */}
-          <div className="mt-3.5 grid gap-2 sm:grid-cols-2">
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
             {ADDONS.map((addon) => {
               const active = Boolean(addons[addon.id]);
               return (
@@ -658,27 +640,27 @@ export default function KitchenCalculator() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => toggleAddon(addon.id)}
-                  className={`flex items-center gap-2.5 rounded-[2px] border px-3 py-2.5 text-left transition-all duration-300 ${
+                  className={`flex items-center gap-2.5 rounded-[2px] border px-3 py-2.5 text-left transition-colors duration-150 ease-out-expo ${
                     active
                       ? 'border-ink/25 bg-canvas'
-                      : 'border-line bg-paper hover:border-line-strong'
+                      : 'border-line-interactive bg-paper hover:border-ink'
                   }`}
                 >
                   <span
                     aria-hidden="true"
-                    className={`grid h-4 w-4 shrink-0 place-items-center rounded-[1px] border transition-colors duration-300 ${
+                    className={`grid h-4 w-4 shrink-0 place-items-center rounded-[1px] border transition-colors duration-150 ease-out-expo ${
                       active
-                        ? 'border-accent bg-accent text-ink'
-                        : 'border-line-strong bg-paper text-transparent'
+                        ? 'border-accent bg-accent text-on-accent'
+                        : 'border-line-interactive bg-paper text-transparent'
                     }`}
                   >
                     <Check size={11} strokeWidth={2.6} />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[11.5px] font-medium leading-tight text-ink">
+                    <span className="block text-small font-medium text-ink">
                       {c.addons[addon.id]}
                     </span>
-                    <span className="mt-1 block font-mono text-[9.5px] leading-none text-muted">
+                    <span className="mono-label mt-1 block text-muted">
                       +{numberFormatter.format(addonPrices[addon.id])} ₽
                     </span>
                   </span>
@@ -688,21 +670,21 @@ export default function KitchenCalculator() {
           </div>
 
           {/* Итог */}
-          <div className="mt-5 flex flex-col gap-4 border-t border-line pt-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="-mx-4 -mb-4 mt-4 flex flex-wrap items-end justify-between gap-x-3 gap-y-3 border-t border-line bg-canvas p-4 sm:-mx-5 sm:px-5">
             <div>
-              <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted sm:text-[10px]">
+              <p className="mono-label text-muted">
                 {c.total}
               </p>
               <p
                 key={price}
                 aria-live="polite"
                 aria-atomic="true"
-                className="price-pop mt-1.5 flex items-baseline gap-1.5 tabular-nums"
+                className="price-pop mt-1 flex items-baseline gap-1.5 text-h3 tabular-nums text-ink"
               >
-                <span className="whitespace-nowrap text-[2rem] font-semibold leading-none tracking-[-0.04em] text-ink sm:text-[2.15rem]">
+                <span className="whitespace-nowrap">
                   {numberFormatter.format(price)}
                 </span>
-                <span className="text-lg font-medium text-accent-dark">₽</span>
+                <span className="text-lead font-medium text-accent-dark">₽</span>
               </p>
             </div>
 
@@ -711,22 +693,18 @@ export default function KitchenCalculator() {
               type="button"
               onClick={() => setModalOpen(true)}
               aria-haspopup="dialog"
-              className="btn btn-accent group w-full px-5 text-[13px] sm:w-auto"
+              className="btn btn-outline group w-full px-4 min-[480px]:w-auto"
             >
               {c.cta}
               <ArrowUpRight
                 size={15}
                 aria-hidden="true"
-                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="transition-transform duration-150 ease-out-expo motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
               />
             </button>
           </div>
         </div>
       </div>
-
-      <p className="mt-4 text-right font-mono text-[9px] uppercase leading-relaxed tracking-[0.14em] text-muted sm:text-[10px]">
-        {c.note}
-      </p>
 
       {modalOpen ? (
         <CalculatorModal key={lang} initialComment={modalComment} onClose={closeModal} />

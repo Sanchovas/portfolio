@@ -30,7 +30,7 @@ export default function App() {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:border focus:border-ink focus:bg-paper focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:border focus:border-ink focus:bg-paper focus:px-4 focus:py-3 focus:text-small focus:font-semibold focus:text-ink"
       >
         {t.ui.skip}
       </a>
@@ -39,8 +39,8 @@ export default function App() {
 
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <Hero />
-        <Advantages />
         <Portfolio />
+        <Advantages />
         <AboutProcess />
       </main>
 

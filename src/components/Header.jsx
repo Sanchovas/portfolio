@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowUpRight, Moon, Send, Sun } from 'lucide-react';
 import { useApp } from '../lib/app-context';
-import { GITHUB_HANDLE, GITHUB_URL, NAV_LINKS, TELEGRAM_HANDLE, TELEGRAM_URL } from '../lib/constants';
+import { NAV_LINKS, TELEGRAM_URL } from '../lib/constants';
 import { LANGS } from '../lib/i18n';
 import BrandLogo from './BrandLogo';
-import { GithubIcon } from './icons';
+import IconButton from './ui/IconButton';
 
-const headerIconButton = 'grid h-9 w-9 shrink-0 place-items-center border border-line-strong bg-paper/60 text-ink transition-colors duration-300 hover:border-ink hover:bg-paper sm:h-10 sm:w-10';
+const headerIconButton = 'h-10 w-10';
 
 function Logo({ onClick }) {
   const { t } = useApp();
@@ -16,15 +16,15 @@ function Logo({ onClick }) {
     <a
       href="#top"
       onClick={onClick}
-      className="group flex shrink-0 items-center gap-2 sm:gap-2.5"
+      className="group flex shrink-0 items-center gap-2 max-[359px]:gap-1.5 sm:gap-2.5"
       aria-label={t.header.logoAria}
     >
-      <BrandLogo className="h-10 w-10" />
-      <span className="flex flex-col gap-1 whitespace-nowrap leading-none sm:flex-row sm:items-baseline sm:gap-1.5">
-        <span className="text-[13px] font-bold tracking-[-0.02em] text-ink sm:text-[15px]">
+      <BrandLogo className="h-6 sm:h-7" />
+      <span className="flex flex-col gap-0.5 whitespace-nowrap leading-none">
+        <span className="text-[0.8rem] font-semibold tracking-[0.04em] text-ink sm:text-small">
           {t.brand.name}
         </span>
-        <span className="font-mono text-[9px] font-medium tracking-[0.06em] text-muted sm:text-[10px]">
+        <span className="mono-label !text-[0.625rem] tracking-normal text-muted sm:tracking-[0.08em]">
           {t.brand.tagline}
         </span>
       </span>
@@ -36,15 +36,14 @@ function ThemeToggle() {
   const { theme, toggleTheme, t } = useApp();
   const isDark = theme === 'dark';
   const label = isDark ? t.ui.themeToLight : t.ui.themeToDark;
-  const iconClass = 'col-start-1 row-start-1 transition-[opacity,rotate,scale] duration-300 ease-out-expo';
+  const iconClass = 'col-start-1 row-start-1 transition-[opacity,rotate,scale] duration-150 ease-out-expo';
 
   return (
-    <button
-      type="button"
+    <IconButton
       onClick={toggleTheme}
-      aria-label={label}
+      label={label}
       title={label}
-      className={headerIconButton}
+      className={`${headerIconButton} relative focus-visible:z-10 max-sm:border-l-0`}
     >
       <Sun
         size={16}
@@ -56,7 +55,7 @@ function ThemeToggle() {
         aria-hidden="true"
         className={`${iconClass} ${isDark ? 'rotate-45 scale-75 opacity-0' : 'rotate-0 scale-100 opacity-100'}`}
       />
-    </button>
+    </IconButton>
   );
 }
 
@@ -69,16 +68,16 @@ function LangSwitch() {
       onClick={() => setLang(lang === 'ru' ? 'en' : 'ru')}
       aria-label={t.ui.langLabel}
       title={t.ui.langLabel}
-      className="flex h-9 shrink-0 cursor-pointer items-center border border-line-strong bg-paper/60 p-0.5 transition-colors duration-300 hover:border-ink hover:bg-paper sm:h-10"
+      className="relative flex h-10 shrink-0 cursor-pointer items-center border border-line-interactive bg-paper/60 p-0.5 transition-colors duration-150 ease-out-expo hover:border-ink hover:bg-paper focus-visible:z-10"
     >
       <span className="relative flex h-full items-center" aria-hidden="true">
         <span
-          className={`absolute inset-y-0 left-0 w-1/2 bg-ink transition-[translate,background-color] duration-300 ease-out-expo ${lang === 'en' ? 'translate-x-full' : 'translate-x-0'}`}
+          className={`absolute inset-y-0 left-0 w-1/2 bg-ink transition-[translate,background-color] duration-150 ease-out-expo ${lang === 'en' ? 'translate-x-full' : 'translate-x-0'}`}
         />
         {LANGS.map((code) => (
           <span
             key={code}
-            className={`relative grid h-full w-[27px] place-items-center font-mono text-[10px] font-semibold uppercase leading-none tracking-[0.04em] transition-colors duration-300 ${
+            className={`mono-label relative grid h-full w-[27px] place-items-center leading-none transition-colors duration-150 ease-out-expo max-[359px]:w-[23px] ${
               code === lang ? 'text-canvas' : 'text-muted'
             }`}
           >
@@ -92,55 +91,51 @@ function LangSwitch() {
 
 export default function Header() {
   const { t } = useApp();
-  const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef(null);
   const menuPanelRef = useRef(null);
   const menuButtonRef = useRef(null);
 
   useEffect(() => {
-    let frame = 0;
-
-    const update = () => {
-      frame = 0;
-      const y = window.scrollY;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setScrolled(y > 12);
-      setProgress(max > 0 ? Math.min(1, Math.max(0, y / max)) : 0);
-    };
-
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
-
-  useEffect(() => {
     if (!menuOpen) return undefined;
 
-    const desktop = window.matchMedia('(min-width: 64rem)');
+    const desktop = window.matchMedia('(min-width: 1200px)');
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     menuPanelRef.current?.focus({ preventScroll: true });
 
     const closeOnDesktop = () => {
-      if (desktop.matches) setMenuOpen(false);
+      if (!desktop.matches) return;
+      if (menuPanelRef.current?.contains(document.activeElement) ||
+          document.activeElement === menuButtonRef.current) {
+        headerRef.current?.querySelector('nav a')?.focus({ preventScroll: true });
+      }
+      setMenuOpen(false);
     };
 
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
         setMenuOpen(false);
         menuButtonRef.current?.focus({ preventScroll: true });
+        return;
       }
+
+      if (event.key !== 'Tab') return;
+
+      // The portal is outside the header in the DOM. Keep both pieces in one tab sequence.
+      const controls = 'a[href], button:not([disabled])';
+      const headerControls = [...headerRef.current.querySelectorAll(controls)].filter(
+        (element) => element.getClientRects().length > 0,
+      );
+      const menuControls = [...menuPanelRef.current.querySelectorAll(controls)];
+      const focusable = [...headerControls, ...menuControls];
+      const index = focusable.indexOf(document.activeElement);
+      const next = index === -1
+        ? (event.shiftKey ? headerControls.at(-1) : menuControls[0])
+        : focusable[(index + (event.shiftKey ? -1 : 1) + focusable.length) % focusable.length];
+
+      event.preventDefault();
+      next?.focus();
     };
 
     desktop.addEventListener('change', closeOnDesktop);
@@ -157,14 +152,10 @@ export default function Header() {
     setMenuOpen(false);
     menuButtonRef.current?.focus({ preventScroll: true });
 
-    window.setTimeout(() => {
-      const target = document.querySelector(href);
-      if (target) {
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
-      }
+    window.requestAnimationFrame(() => {
+      document.querySelector(href)?.scrollIntoView({ block: 'start' });
       window.history.replaceState(null, '', href);
-    }, 80);
+    });
   };
 
   const mobileMenu = (
@@ -174,33 +165,23 @@ export default function Header() {
       role="region"
       tabIndex={-1}
       aria-label={t.header.menuLabel}
-      className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto overscroll-contain bg-canvas focus:outline-none lg:hidden"
+      className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto overscroll-contain bg-canvas focus:outline-none lg:top-[76px] min-[1200px]:hidden"
     >
-      <div className="wrap flex min-h-full flex-col py-7">
-        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-          {t.header.navCaption}
-        </p>
-        <nav className="mt-4" aria-label={t.header.mobileNavAria}>
+      <div className="wrap max-w-[46rem] py-6 sm:py-10">
+        <nav aria-label={t.header.mobileNavAria}>
           <ul className="divide-y divide-line border-y border-line">
-            {NAV_LINKS.map((item, index) => (
+            {NAV_LINKS.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   onClick={(event) => handleMobileNav(event, item.href)}
                   className="group flex items-center justify-between py-5"
                 >
-                  <span className="flex items-baseline gap-4">
-                    <span className="font-mono text-[11px] font-medium text-accent-dark">
-                      0{index + 1}
-                    </span>
-                    <span className="text-[1.65rem] font-semibold leading-none tracking-[-0.035em] text-ink">
-                      {t.nav[item.key]}
-                    </span>
-                  </span>
+                  <span className="text-h3 text-ink">{t.nav[item.key]}</span>
                   <ArrowUpRight
                     size={20}
                     aria-hidden="true"
-                    className="text-muted-light transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                    className="text-muted-light transition-[translate,color] duration-150 ease-out-expo motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 group-hover:text-accent"
                   />
                 </a>
               </li>
@@ -208,28 +189,16 @@ export default function Header() {
           </ul>
         </nav>
 
-        <div className="mt-auto space-y-3 pt-10">
+        <div className="pt-6 sm:pt-8">
           <a
             href={TELEGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-accent w-full"
+            className="btn btn-accent w-full sm:w-auto"
           >
             <Send size={16} aria-hidden="true" />
             {t.header.telegramCta}
           </a>
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-outline w-full"
-          >
-            <GithubIcon size={17} />
-            GitHub — {GITHUB_HANDLE}
-          </a>
-          <p className="pt-2 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-            @{TELEGRAM_HANDLE} · {GITHUB_HANDLE}
-          </p>
         </div>
       </div>
     </div>
@@ -238,49 +207,48 @@ export default function Header() {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 h-16 border-b backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300 lg:h-[76px] ${
-          scrolled
-            ? 'border-line bg-canvas/92 shadow-[0_12px_32px_-28px_rgba(28,27,26,0.5)]'
-            : 'border-line/70 bg-canvas/80'
-        }`}
+        ref={headerRef}
+        className="sticky top-0 z-50 h-16 border-b border-line-strong bg-canvas lg:h-[76px]"
       >
-        <div className="wrap flex h-full items-center justify-between gap-3">
+        <div className="wrap flex h-full items-center justify-between gap-1.5 sm:gap-2.5">
           <Logo onClick={() => setMenuOpen(false)} />
 
-          <nav className="hidden items-center gap-7 lg:flex xl:gap-9" aria-label={t.header.navAria}>
+          <nav className="hidden items-center gap-6 min-[1200px]:flex xl:gap-8" aria-label={t.header.navAria}>
             {NAV_LINKS.map((item) => (
-              <a key={item.href} href={item.href} className="nav-link">
+              <a key={item.href} href={item.href} className="nav-link whitespace-nowrap">
                 {t.nav[item.key]}
               </a>
             ))}
           </nav>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <LangSwitch />
-            <ThemeToggle />
+          <div className="flex shrink-0 items-center gap-1.5 min-[380px]:gap-2">
+            <div className="flex sm:gap-2">
+              <LangSwitch />
+              <ThemeToggle />
+            </div>
 
             <a
               href={TELEGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-accent group hidden !min-h-0 px-4 py-3 text-[13px] md:inline-flex"
+              aria-label={t.header.telegramCta}
+              className="btn btn-accent group hidden !min-h-10 px-0 py-2 min-[380px]:inline-flex max-sm:w-10 sm:ml-2 sm:px-4"
             >
-              {t.header.telegramCta}
+              <span className="hidden sm:inline">{t.header.contact}</span>
               <Send
                 size={14}
                 aria-hidden="true"
-                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="transition-transform duration-150 ease-out-expo motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
               />
             </a>
 
-            <button
+            <IconButton
               ref={menuButtonRef}
-              type="button"
               onClick={() => setMenuOpen(!menuOpen)}
-              className={`${headerIconButton} lg:hidden`}
-              aria-label={menuOpen ? t.header.closeMenu : t.header.openMenu}
+              className={`${headerIconButton} min-[1200px]:hidden`}
+              label={menuOpen ? t.header.closeMenu : t.header.openMenu}
               aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
+              aria-controls={menuOpen ? 'mobile-menu' : undefined}
             >
               <svg
                 width="20"
@@ -294,26 +262,20 @@ export default function Header() {
               >
                 <path
                   d="M3 10h14"
-                  className={`origin-center transition-transform duration-300 ease-out-expo ${menuOpen ? 'rotate-45' : '-translate-y-[5px]'}`}
+                  className={`origin-center transition-transform duration-150 ease-out-expo ${menuOpen ? 'rotate-45' : '-translate-y-[5px]'}`}
                 />
                 <path
                   d="M3 10h14"
-                  className={`transition-opacity duration-200 ${menuOpen ? 'opacity-0' : 'opacity-100'}`}
+                  className={`transition-opacity duration-150 ease-out-expo ${menuOpen ? 'opacity-0' : 'opacity-100'}`}
                 />
                 <path
                   d="M3 10h14"
-                  className={`origin-center transition-transform duration-300 ease-out-expo ${menuOpen ? '-rotate-45' : 'translate-y-[5px]'}`}
+                  className={`origin-center transition-transform duration-150 ease-out-expo ${menuOpen ? '-rotate-45' : 'translate-y-[5px]'}`}
                 />
               </svg>
-            </button>
+            </IconButton>
           </div>
         </div>
-
-        <span
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-[-1px] h-[2px] origin-left bg-accent transition-opacity duration-300"
-          style={{ transform: `scaleX(${progress})`, opacity: progress > 0.005 ? 1 : 0 }}
-        />
       </header>
 
       {menuOpen && typeof document !== 'undefined' ? createPortal(mobileMenu, document.body) : null}

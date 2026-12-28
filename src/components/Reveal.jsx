@@ -2,16 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 
 export default function Reveal({ as: Tag = 'div', delay = 0, className = '', children, ...rest }) {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(() => typeof IntersectionObserver !== 'function');
 
   useEffect(() => {
     const node = ref.current;
     if (!node) return undefined;
 
-    const reducedMotion =
-      typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (reducedMotion || typeof IntersectionObserver === 'undefined') {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || typeof IntersectionObserver !== 'function') {
       setVisible(true);
       return undefined;
     }
@@ -36,7 +33,7 @@ export default function Reveal({ as: Tag = 'div', delay = 0, className = '', chi
     <Tag
       ref={ref}
       className={`reveal ${visible ? 'is-visible' : ''} ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
+      style={{ '--reveal-delay': `${delay}ms` }}
       {...rest}
     >
       {children}

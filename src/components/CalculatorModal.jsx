@@ -3,9 +3,10 @@ import { createPortal } from 'react-dom';
 import { Send, X } from 'lucide-react';
 import { TELEGRAM_URL } from '../lib/constants';
 import { useApp } from '../lib/app-context';
+import IconButton from './ui/IconButton';
 
 const fieldClass =
-  'mt-2 w-full rounded-[2px] border border-line bg-canvas px-3.5 py-3 text-[14px] text-ink placeholder:text-muted-light transition-colors duration-300 focus:border-accent';
+  'mt-2 w-full rounded-[2px] border border-line-interactive bg-canvas px-3.5 py-3 text-small text-ink placeholder:text-muted transition-colors duration-150 ease-out-expo focus:border-accent';
 
 export default function CalculatorModal({ initialComment, onClose }) {
   const { t } = useApp();
@@ -80,7 +81,7 @@ export default function CalculatorModal({ initialComment, onClose }) {
 
   const modal = (
     <div
-      className="modal-backdrop fixed inset-0 z-[80] flex items-end justify-center bg-[#1c1b1a]/60 p-3 backdrop-blur-sm sm:items-center sm:p-6"
+      className="modal-backdrop fixed inset-0 z-[80] flex items-end justify-center bg-[#141414]/60 p-3 backdrop-blur-sm sm:items-center sm:p-6"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -90,35 +91,34 @@ export default function CalculatorModal({ initialComment, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="calc-modal-title"
-        className="modal-panel relative max-h-[calc(100dvh-1.5rem)] w-full max-w-[540px] overflow-y-auto rounded-[3px] border border-line bg-paper shadow-[0_36px_80px_-32px_rgba(28,27,26,0.55)]"
+        className="modal-panel relative max-h-[calc(100dvh-1.5rem)] w-full max-w-[540px] overflow-y-auto rounded-[3px] border border-line bg-paper shadow-[0_36px_80px_-32px_rgba(23,23,23,0.55)]"
       >
-        <div className="flex items-center justify-between gap-3 border-b border-line bg-canvas/70 px-5 py-3 sm:px-6">
-          <span className="flex min-w-0 items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-muted sm:text-[10px]">
+        <div className="flex items-center justify-between gap-3 border-b border-line bg-canvas/70 px-card-sm py-3">
+          <span className="mono-label flex min-w-0 items-center gap-2 text-muted">
             <span className="h-1.5 w-1.5 shrink-0 bg-accent" aria-hidden="true" />
             <span className="truncate">{m.label}</span>
           </span>
-          <button
-            type="button"
+          <IconButton
             onClick={onClose}
-            aria-label={m.close}
-            className="grid h-8 w-8 shrink-0 place-items-center border border-line-strong text-ink transition-colors duration-300 hover:border-ink hover:bg-paper"
+            label={m.close}
+            className="icon-btn-plain h-8 w-8"
           >
             <X size={16} aria-hidden="true" />
-          </button>
+          </IconButton>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-5 sm:p-7" noValidate>
+        <form onSubmit={handleSubmit} className="p-card-sm" noValidate>
           <h2
             id="calc-modal-title"
-            className="text-[clamp(1.65rem,4vw,2rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-ink"
+            className="text-h3 text-ink"
           >
             {m.title}
           </h2>
-          <p className="mt-2.5 text-[14.5px] leading-[1.6] text-muted">{m.intro}</p>
+          <p className="mt-2.5 text-small text-muted">{m.intro}</p>
 
           <div className="mt-5 grid gap-4">
             <div>
-              <label htmlFor="calc-name" className="text-[13px] font-medium text-ink">
+              <label htmlFor="calc-name" className="text-small font-medium text-ink">
                 {m.nameLabel}
               </label>
               <input
@@ -135,7 +135,7 @@ export default function CalculatorModal({ initialComment, onClose }) {
             </div>
 
             <div>
-              <label htmlFor="calc-contact" className="text-[13px] font-medium text-ink">
+              <label htmlFor="calc-contact" className="text-small font-medium text-ink">
                 {m.contactLabel}
               </label>
               <input
@@ -152,7 +152,7 @@ export default function CalculatorModal({ initialComment, onClose }) {
             </div>
 
             <div>
-              <label htmlFor="calc-comment" className="text-[13px] font-medium text-ink">
+              <label htmlFor="calc-comment" className="text-small font-medium text-ink">
                 {m.commentLabel}
               </label>
               <textarea
@@ -161,13 +161,13 @@ export default function CalculatorModal({ initialComment, onClose }) {
                 rows={8}
                 value={comment}
                 onChange={(event) => setComment(event.target.value)}
-                className={`${fieldClass} resize-y text-[13.5px] leading-[1.6]`}
+                className={`${fieldClass} resize-y`}
               />
             </div>
           </div>
 
           {error ? (
-            <p role="alert" className="mt-4 text-[13px] font-medium leading-snug text-accent-dark">
+            <p role="alert" className="mt-4 text-small font-medium text-accent-dark">
               {error}
             </p>
           ) : null}
@@ -176,12 +176,12 @@ export default function CalculatorModal({ initialComment, onClose }) {
             <Send
               size={16}
               aria-hidden="true"
-              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              className="transition-transform duration-150 ease-out-expo motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
             />
             {m.send}
           </button>
 
-          <p className="mt-3 text-center font-mono text-[9.5px] uppercase leading-relaxed tracking-[0.12em] text-muted">
+          <p className="mt-3 text-center text-caption text-muted">
             {m.sendNote}
           </p>
         </form>

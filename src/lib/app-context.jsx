@@ -30,7 +30,7 @@ export function AppProvider({ children }) {
     }
 
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#141413' : '#F9F8F6');
+    if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#141414' : '#F7F6F2');
   }, [theme]);
 
   useEffect(() => {
