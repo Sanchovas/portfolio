@@ -1,116 +1,110 @@
+import { Check, ChevronDown } from 'lucide-react';
+import { useEffect } from 'react';
 import { useApp } from '../lib/app-context';
-import Reveal from './Reveal';
-import BrandLogo from './BrandLogo';
-import SectionLabel from './SectionLabel';
-import Tag from './ui/Tag';
 import Pricing from './Pricing';
-
-function DetailSectionHeader({ tag, title, description, descriptionWidth }) {
-  return (
-    <Reveal className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-      <div>
-        <p className="mono-label text-accent-dark">{tag}</p>
-        <h2 className="mt-4 text-h2 text-ink">{title}</h2>
-      </div>
-      <p className={`text-body text-muted lg:pb-1 lg:text-right ${descriptionWidth}`}>
-        {description}
-      </p>
-    </Reveal>
-  );
-}
+import Reveal from './Reveal';
 
 export default function AboutProcess() {
   const { t } = useApp();
-  const a = t.about;
+  const { process, about, ownership, faq } = t;
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!['#process', '#about', '#ownership', '#faq'].includes(hash)) return undefined;
+
+    let active = true;
+    document.fonts.ready.then(() => {
+      if (active && window.location.hash === hash) {
+        document.querySelector(hash)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    });
+
+    return () => { active = false; };
+  }, []);
 
   return (
-    <section id="about" className="border-t border-line py-section">
-      <div className="wrap">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          <Reveal className="lg:col-span-5">
-            <SectionLabel index="03">{a.label}</SectionLabel>
-            <h2 className="mt-6 text-h2 wrap-break-word text-ink">
-              {a.title1}
-              <br />
-              {a.title2}
-              <br />
-              <span className="text-accent">{a.titleAccent}</span>
-            </h2>
+    <div className="wrap pb-section">
+      <Pricing />
 
-            <div className="mt-8 flex items-center gap-4 border-t border-line pt-6">
-              <BrandLogo className="h-10" />
+      <section id="process" aria-labelledby="process-title" className="mt-section border-t border-line pt-stack">
+        <Reveal>
+          <p className="mono-label text-accent-dark">{process.label}</p>
+          <h2 id="process-title" className="mt-4 text-h2 text-ink">{process.title}</h2>
+        </Reveal>
+
+        <ol role="list" className="mt-stack grid gap-x-8 gap-y-5 sm:grid-cols-2 sm:gap-y-8 lg:grid-cols-3">
+          {Object.entries(process.steps).map(([key, step], index) => (
+            <Reveal
+              as="li"
+              key={key}
+              className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 border-t border-line-strong pt-5"
+            >
+              <span className="mono-label text-accent-dark" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
               <div>
-                <p className="text-body font-semibold tracking-[-0.02em] text-ink">{a.name}</p>
-                <p className="mono-label mt-1 text-muted">
-                  {a.role}
-                </p>
+                <h3 className="text-h3 text-ink">{step.title}</h3>
+                <p className="mt-2 max-w-[38ch] text-body text-muted">{step.text}</p>
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
+          ))}
+        </ol>
+      </section>
 
-          <Reveal className="lg:col-span-6 lg:col-start-7 lg:pt-10" delay={90}>
-            <div className="space-y-5 text-body text-muted">
-              <p>
-                <span className="font-medium text-ink">{a.lead}</span> {a.leadBody}
-              </p>
-              {a.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
+      <section id="about" aria-labelledby="about-title" className="mt-section border-t border-line pt-stack">
+        <Reveal className="grid gap-5 lg:grid-cols-12 lg:gap-grid">
+          <div className="lg:col-span-6">
+            <p className="mono-label text-accent-dark">{about.label}</p>
+            <h2 id="about-title" className="mt-4 max-w-[14em] text-h2 text-balance text-ink">{about.title}</h2>
+          </div>
+          <div className="max-w-[52ch] space-y-4 lg:col-span-5 lg:col-start-8 lg:pt-8">
+            <p className="text-lead text-ink">{about.intro}</p>
+            <p className="text-body text-muted">{about.approach}</p>
+            <p className="text-body text-muted">{about.responsibility}</p>
+          </div>
+        </Reveal>
+      </section>
 
-            <blockquote className="mt-8 border-l-2 border-accent pl-4 text-lead font-medium text-ink sm:pl-6">
-              {a.quote}
-            </blockquote>
-
-            <ul className="mt-8 flex flex-wrap gap-1.5" aria-label={a.stackAria}>
-              {a.stack.map((item) => (
-                <Tag as="li" key={item} tone="paper" className="py-1.5">
+      <section id="ownership" aria-labelledby="ownership-title" className="mt-section">
+        <Reveal className="grid gap-8 border-t border-accent bg-sand p-card lg:grid-cols-12 lg:gap-grid">
+          <div className="lg:col-span-6">
+            <p className="mono-label text-accent-dark">{ownership.label}</p>
+            <h2 id="ownership-title" className="mt-4 max-w-[13em] text-h2 text-balance text-ink">{ownership.title}</h2>
+            <p className="mt-4 max-w-[41ch] text-body text-muted">{ownership.intro}</p>
+          </div>
+          <div className="lg:col-span-5 lg:col-start-8">
+            <ul role="list" className="divide-y divide-line-strong border-y border-line-strong">
+              {ownership.items.map((item) => (
+                <li key={item} className="flex items-start gap-3 py-3 text-body text-ink">
+                  <Check size={18} strokeWidth={1.6} className="mt-1 shrink-0 text-accent-dark" aria-hidden="true" />
                   {item}
-                </Tag>
+                </li>
               ))}
             </ul>
+            <p className="mt-4 text-small text-muted">{ownership.note}</p>
+          </div>
+        </Reveal>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-title" className="mt-section border-t border-line pt-stack">
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-grid">
+          <Reveal className="lg:col-span-4">
+            <h2 id="faq-title" className="max-w-[10em] text-h2 text-ink">{faq.title}</h2>
+          </Reveal>
+
+          <Reveal className="divide-y divide-line border-y border-line-strong lg:col-span-8">
+            {Object.entries(faq.items).map(([key, item]) => (
+              <details key={key} name="portfolio-faq" className="group open:bg-paper">
+                <summary className="grid min-h-14 cursor-pointer list-none scroll-mt-24 scroll-mb-6 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-3 py-4 text-body font-semibold text-ink hover:text-accent-dark focus-visible:-outline-offset-2 focus-visible:outline-accent-dark sm:px-5 [&::-webkit-details-marker]:hidden">
+                  {item.question}
+                  <ChevronDown size={20} strokeWidth={1.6} className="text-accent-dark group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <p className="max-w-[66ch] px-3 pb-5 text-body text-muted sm:px-5">{item.answer}</p>
+              </details>
+            ))}
           </Reveal>
         </div>
-
-        <div id="process" className="mt-section border-t border-line pt-12 lg:pt-16">
-          <DetailSectionHeader
-            tag={a.processTag}
-            title={a.processTitle}
-            description={a.processIntro}
-            descriptionWidth="max-w-[24rem]"
-          />
-
-          <ol className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-6">
-            {a.steps.map((step, index) => (
-              <Reveal
-                as="li"
-                key={step.number}
-                delay={index * 50}
-                className="group relative border-t border-ink/80 pt-6"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute -top-[2px] left-0 h-[5px] w-12 bg-accent transition-[width] duration-250 ease-out-expo motion-safe:group-hover:w-20"
-                />
-                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-                  <span className="mono-label text-muted">
-                    {a.stepPrefix} {step.number} / 04
-                  </span>
-                  <span className="mono-label border border-line bg-paper px-2 py-1 text-accent-dark">
-                    {step.duration}
-                  </span>
-                </div>
-                <h3 className="mt-5 text-h3 text-ink">
-                  {step.title}
-                </h3>
-                <p className="mt-3 text-small text-muted">{step.text}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-
-        <Pricing />
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

@@ -198,60 +198,92 @@ export const en = {
       },
     },
   },
-  about: {
-    label: 'About',
-    title1: 'One person.',
-    title2: 'AI speed.',
-    titleAccent: 'Personal accountability.',
-    name: 'Aleksandr',
-    role: 'Independent developer / WEB & AI',
-    lead: 'My name is Aleksandr. I’m an independent developer:',
-    leadBody:
-      'I shape the structure, design and launch myself, and use AI tools to speed up the routine — code, copy and prototypes.',
-    paragraphs: [
-      'I work with companies that renovate apartments and make custom furniture and kitchens. What matters to me is understanding how you sell, then building the site around your client’s real questions: timelines, prices, materials and trust.',
-      'No managers, no long chains: you’re always in touch with me, see progress in the browser, and get a finished site that’s easy to grow.',
-    ],
-    quote:
-      '“My job isn’t just to make it look good — it’s to make the site bring you leads.”',
-    stackAria: 'What’s included',
-    stack: [
-      'Prototype in 24 hours',
-      'Estimate calculator',
-      'Leads to Telegram',
-      'Mobile version',
-      'Domain setup',
-    ],
-    processTag: 'Process / 4 steps',
-    processTitle: 'From brief to launch',
-    processIntro: 'Every stage has a clear outcome. The whole journey usually takes 3–5 days.',
-    stepPrefix: 'Step',
-    steps: [
-      {
-        number: '01',
-        title: 'Brief',
-        duration: '15 min',
-        text: 'We call or chat in Telegram. We discuss your niche, clients, services and the goal of the site.',
+  process: {
+    label: 'How we work together',
+    title: 'From our first conversation to launch.',
+    steps: {
+      discussion: {
+        title: 'Discussion',
+        text: 'We define your business goals, the features you need, and the structure of the site.',
       },
-      {
-        number: '02',
-        title: 'Prototype',
-        duration: '1 day',
-        text: 'I build the structure and the first screen right in the browser. You see the future site and request changes.',
+      prototype: {
+        title: 'Free prototype',
+        text: 'I design the first screen so you can review the visual direction before development begins.',
       },
-      {
-        number: '03',
-        title: 'Build',
-        duration: '2–3 days',
-        text: 'I polish the design, connect the quiz, calculator and Telegram lead delivery. Mobile versions are tested.',
+      agreement: {
+        title: 'Agreement',
+        text: 'We agree on the price, timeline, features, and number of revisions. A 50% deposit is due before development.',
       },
-      {
-        number: '04',
+      development: {
+        title: 'Development',
+        text: 'I build the site, implement the agreed features, and review the result with you.',
+      },
+      testing: {
+        title: 'Testing and sign-off',
+        text: 'I check the site across screen sizes and test the forms, integrations, and features. The remaining balance is due after sign-off.',
+      },
+      launch: {
         title: 'Launch',
-        duration: '1 day',
-        text: 'I help connect the domain and hosting, check speed and analytics. You get the finished site and I stay in touch.',
+        text: 'Once payment is complete, I publish the site on your domain and hand over the source code, account access, and instructions.',
       },
+    },
+  },
+  about: {
+    label: 'About me',
+    title: 'One developer. Direct communication.',
+    intro: 'I’m Aleksandr. I build websites for businesses in furniture, renovation, and construction.',
+    approach: 'I combine modern design and practical features with clear project terms.',
+    responsibility: 'You work directly with me. I handle your project from the first concept to launch and take personal responsibility for the result.',
+  },
+  ownership: {
+    label: 'Website handover',
+    title: 'Your business. Your website. You own it.',
+    intro: 'When development is complete, you receive the finished website, the source code, and access to the services it uses.',
+    items: [
+      'Your own domain and hosting',
+      'Instructions for managing your website',
+      'No required subscription for developer services',
+      'Freedom to work with another developer',
+      'A 30-day warranty covering bugs in the agreed scope',
     ],
+    note: 'Any later changes or new features are agreed separately.',
+  },
+  faq: {
+    title: 'Frequently asked questions',
+    items: {
+      cost: {
+        question: 'What’s included in the cost of a website?',
+        answer: 'Design, development, responsive layouts, the agreed features, integration and hosting setup, and launch.',
+      },
+      payment: {
+        question: 'How does payment work?',
+        answer: 'You pay 50% before development begins and 50% after sign-off.',
+      },
+      prototype: {
+        question: 'What is the free prototype?',
+        answer: 'It’s a design of the first screen of your future website so you can review the visual direction before development begins.',
+      },
+      editing: {
+        question: 'Can I edit the website myself?',
+        answer: 'Product catalog websites include an admin panel. For other types of websites, we agree separately on what you’ll be able to edit yourself.',
+      },
+      revisions: {
+        question: 'How many revisions are included?',
+        answer: 'We agree on the number and scope of revisions for your project before development begins.',
+      },
+      subscription: {
+        question: 'Do I have to pay the developer every month?',
+        answer: 'No. You pay directly for hosting, your domain, and any paid services you use. Additional development work is billed only by agreement.',
+      },
+      warranty: {
+        question: 'What if I find a bug after launch?',
+        answer: 'For 30 days after launch, I fix bugs in the agreed scope. New features and changes are billed separately.',
+      },
+      industries: {
+        question: 'Do you work with other industries?',
+        answer: 'Yes. I specialize in furniture, renovation, and construction, and consider projects in other industries individually.',
+      },
+    },
   },
   pricing: {
     label: 'Pricing',
