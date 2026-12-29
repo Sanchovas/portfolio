@@ -7,7 +7,7 @@ export default function Hero() {
   const h = t.hero;
 
   return (
-    <section id="top" className="hero-section border-b border-line" aria-labelledby="hero-title">
+    <section id="top" tabIndex={-1} className="hero-section border-b border-line" aria-labelledby="hero-title">
       <div className="wrap">
         <div className="hero-layout">
           <div className="hero-copy min-w-0">

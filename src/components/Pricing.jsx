@@ -1,5 +1,4 @@
 import { ArrowUpRight, Check } from 'lucide-react';
-import { useEffect, useRef } from 'react';
 import { useApp } from '../lib/app-context';
 import Reveal from './Reveal';
 
@@ -9,26 +8,12 @@ const priceFormat = { style: 'currency', currency: 'RUB', currencyDisplay: 'narr
 export default function Pricing() {
   const { lang, t } = useApp();
   const pricing = t.pricing;
-  const sectionRef = useRef(null);
   const formatPrice = new Intl.NumberFormat(lang, priceFormat);
-
-  useEffect(() => {
-    if (window.location.hash !== '#pricing') return undefined;
-
-    let active = true;
-    document.fonts.ready.then(() => {
-      if (active && window.location.hash === '#pricing') {
-        sectionRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
-      }
-    });
-
-    return () => { active = false; };
-  }, []);
 
   return (
     <section
-      ref={sectionRef}
       id="pricing"
+      tabIndex={-1}
       aria-labelledby="pricing-title"
       className="mt-section border-t border-line pt-12 lg:pt-16"
     >

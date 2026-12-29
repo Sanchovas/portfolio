@@ -10,7 +10,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer id="contact" className="dark border-t border-accent bg-canvas text-ink">
+    <footer id="contact" tabIndex={-1} className="dark border-t border-accent bg-canvas text-ink">
       <div className="wrap">
         <Reveal
           as="section"

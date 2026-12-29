@@ -168,21 +168,7 @@ export default function Header() {
     };
   }, [menuOpen]);
 
-  const handleMobileNav = (event, href) => {
-    event.preventDefault();
-    setMenuOpen(false);
-
-    window.requestAnimationFrame(() => {
-      const section = document.querySelector(href);
-      const heading = section?.querySelector('h2');
-      if (heading) {
-        heading.tabIndex = -1;
-        heading.focus({ preventScroll: true });
-      }
-      section?.scrollIntoView({ block: 'start' });
-      window.history.replaceState(null, '', href);
-    });
-  };
+  const closeMenu = () => setMenuOpen(false);
 
   const mobileMenu = (
     <div
@@ -200,7 +186,7 @@ export default function Header() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  onClick={(event) => handleMobileNav(event, item.href)}
+                  onClick={closeMenu}
                   className="group flex items-center justify-between py-5"
                 >
                   <span className="text-h3 text-ink">{t.nav[item.key]}</span>
@@ -218,7 +204,7 @@ export default function Header() {
         <div className="pt-6 sm:pt-8">
           <a
             href="#contact"
-            onClick={(event) => handleMobileNav(event, '#contact')}
+            onClick={closeMenu}
             className="btn btn-accent w-full sm:w-auto"
           >
             {t.header.contact}
@@ -236,7 +222,7 @@ export default function Header() {
         className="sticky top-0 z-50 h-16 border-b border-line-strong bg-canvas lg:h-[76px]"
       >
         <div className="wrap flex h-full items-center justify-between gap-1.5 sm:gap-2.5">
-          <Logo onClick={() => setMenuOpen(false)} />
+          <Logo onClick={closeMenu} />
 
           <nav className="hidden items-center gap-6 min-[1200px]:flex xl:gap-8" aria-label={t.header.navAria}>
             {NAV_LINKS.map((item) => (

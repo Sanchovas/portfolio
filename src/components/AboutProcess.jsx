@@ -1,5 +1,4 @@
 import { Check, ChevronDown } from 'lucide-react';
-import { useEffect } from 'react';
 import { useApp } from '../lib/app-context';
 import Pricing from './Pricing';
 import Reveal from './Reveal';
@@ -8,25 +7,11 @@ export default function AboutProcess() {
   const { t } = useApp();
   const { process, about, ownership, faq } = t;
 
-  useEffect(() => {
-    const hash = window.location.hash;
-    if (!['#process', '#about', '#ownership', '#faq'].includes(hash)) return undefined;
-
-    let active = true;
-    document.fonts.ready.then(() => {
-      if (active && window.location.hash === hash) {
-        document.querySelector(hash)?.scrollIntoView({ block: 'start', behavior: 'instant' });
-      }
-    });
-
-    return () => { active = false; };
-  }, []);
-
   return (
     <div className="wrap pb-section">
       <Pricing />
 
-      <section id="process" aria-labelledby="process-title" className="mt-section border-t border-line pt-stack">
+      <section id="process" tabIndex={-1} aria-labelledby="process-title" className="mt-section border-t border-line pt-stack">
         <Reveal>
           <p className="mono-label text-accent-dark">{process.label}</p>
           <h2 id="process-title" className="mt-4 text-h2 text-ink">{process.title}</h2>
@@ -51,7 +36,7 @@ export default function AboutProcess() {
         </ol>
       </section>
 
-      <section id="about" aria-labelledby="about-title" className="mt-section border-t border-line pt-stack">
+      <section id="about" tabIndex={-1} aria-labelledby="about-title" className="mt-section border-t border-line pt-stack">
         <Reveal className="grid gap-5 lg:grid-cols-12 lg:gap-grid">
           <div className="lg:col-span-6">
             <p className="mono-label text-accent-dark">{about.label}</p>
@@ -65,7 +50,7 @@ export default function AboutProcess() {
         </Reveal>
       </section>
 
-      <section id="ownership" aria-labelledby="ownership-title" className="mt-section">
+      <section id="ownership" tabIndex={-1} aria-labelledby="ownership-title" className="mt-section">
         <Reveal className="grid gap-8 border-t border-accent bg-sand p-card lg:grid-cols-12 lg:gap-grid">
           <div className="lg:col-span-6">
             <p className="mono-label text-accent-dark">{ownership.label}</p>
@@ -86,7 +71,7 @@ export default function AboutProcess() {
         </Reveal>
       </section>
 
-      <section id="faq" aria-labelledby="faq-title" className="mt-section border-t border-line pt-stack">
+      <section id="faq" tabIndex={-1} aria-labelledby="faq-title" className="mt-section border-t border-line pt-stack">
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-grid">
           <Reveal className="lg:col-span-4">
             <h2 id="faq-title" className="max-w-[10em] text-h2 text-ink">{faq.title}</h2>

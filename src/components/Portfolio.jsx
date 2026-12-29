@@ -186,10 +186,10 @@ export default function Portfolio() {
   const work = t.work;
 
   return (
-    <section id="work" className="bg-canvas py-section">
+    <section id="work" tabIndex={-1} aria-labelledby="work-title" className="bg-canvas py-section">
       <div className="wrap">
         <Reveal>
-          <SectionHeader index="01" label={work.label} title={work.title} description={work.intro} titleClassName="text-balance" />
+          <SectionHeader index="01" label={work.label} title={work.title} titleId="work-title" description={work.intro} titleClassName="text-balance" />
         </Reveal>
         <div className="mt-stack space-y-section">
           <KarkasProject work={work} />

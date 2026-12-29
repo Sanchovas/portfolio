@@ -11,6 +11,34 @@ export default function App() {
   const { t, lang } = useApp();
 
   useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash) return undefined;
+
+    let id;
+    try {
+      id = decodeURIComponent(hash.slice(1));
+    } catch {
+      return undefined;
+    }
+
+    const target = document.getElementById(id);
+    if (!target?.matches('main[id], section[id], footer[id]')) return undefined;
+
+    // Fragment navigation may run before React renders the target. Fonts above it can
+    // also change its position, so restore the fragment once the initial layout settles.
+    let active = true;
+    document.fonts.ready.then(() => {
+      if (!active || window.location.hash !== hash) return;
+      if (document.activeElement !== document.body && document.activeElement !== target) return;
+
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
     document.title = t.meta.title;
 
     const description = document.querySelector('meta[name="description"]');
@@ -21,6 +49,9 @@ export default function App() {
 
     const ogDescription = document.querySelector('meta[property="og:description"]');
     if (ogDescription) ogDescription.setAttribute('content', t.meta.description);
+
+    const ogImageAlt = document.querySelector('meta[property="og:image:alt"]');
+    if (ogImageAlt) ogImageAlt.setAttribute('content', t.meta.imageAlt);
 
     const ogLocale = document.querySelector('meta[property="og:locale"]');
     if (ogLocale) ogLocale.setAttribute('content', lang === 'en' ? 'en_US' : 'ru_RU');

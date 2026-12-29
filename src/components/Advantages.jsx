@@ -1,5 +1,4 @@
 import { Cable, Calculator, Package, Send } from 'lucide-react';
-import { useEffect, useRef } from 'react';
 import { useApp } from '../lib/app-context';
 import Reveal from './Reveal';
 
@@ -13,26 +12,11 @@ const automationIcons = {
 export default function Advantages() {
   const { t } = useApp();
   const { services, automation } = t.advantages;
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    if (window.location.hash !== '#advantages') return undefined;
-
-    // Wait for the client-rendered page and its fonts to settle before linking to the section.
-    let active = true;
-    document.fonts.ready.then(() => {
-      if (active && window.location.hash === '#advantages') {
-        sectionRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
-      }
-    });
-
-    return () => { active = false; };
-  }, []);
 
   return (
     <section
-      ref={sectionRef}
       id="advantages"
+      tabIndex={-1}
       className="border-t border-line py-section"
       aria-labelledby="advantages-title"
     >

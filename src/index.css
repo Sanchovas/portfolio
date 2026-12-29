@@ -137,10 +137,9 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  main[id],
   section[id],
-  footer[id],
-  div[id="process"],
-  div[id="pricing"] {
+  footer[id] {
     scroll-margin-top: 88px;
   }
 

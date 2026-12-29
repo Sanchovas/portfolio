@@ -1,9 +1,10 @@
 export const en = {
   code: 'en',
   meta: {
-    title: 'Aleksandr — websites for renovation and furniture in 3–5 days',
+    title: 'Aleksandr — websites for furniture, renovation and construction',
     description:
-      'Aleksandr — independent developer. I build websites and landing pages for apartment renovation and custom furniture & kitchen companies. Launch in 3–5 days.',
+      'I build landing pages, business websites and catalogs for furniture, renovation and construction companies, with interactive calculators and Telegram or CRM integration.',
+    imageAlt: 'Aleksandr. Websites for furniture, renovation and construction. Brand logo and a responsive website wireframe.',
   },
   brand: { initial: 'A', name: 'ALEKSANDR', tagline: 'WEB DEVELOPMENT' },
   ui: {
