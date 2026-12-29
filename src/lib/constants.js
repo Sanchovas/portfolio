@@ -3,6 +3,9 @@ export const TELEGRAM_URL = 'https://t.me/Moryganov';
 export const GITHUB_HANDLE = 'Sanchovas';
 export const GITHUB_URL = 'https://github.com/Sanchovas';
 
+export const KARKAS_MEBEL_DEMO_URL = 'https://sanchovas.github.io/karkas-mebel/';
+export const KARKAS_MEBEL_ADMIN_URL = `${KARKAS_MEBEL_DEMO_URL}#/admin`;
+
 export const FORMA_KUHNI_DEMO_URL = 'https://sanchovas.github.io/forma-kuhni/';
 export const FORMA_KUHNI_CODE_URL = 'https://github.com/Sanchovas/forma-kuhni';
 

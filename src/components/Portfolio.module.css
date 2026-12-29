@@ -16,7 +16,55 @@
 .detail { grid-area: detail; }
 .mobile { grid-area: mobile; }
 
+.karkasIntro,
+.karkasFeatures {
+  display: grid;
+  gap: var(--spacing-grid);
+}
+
+.karkasTitle {
+  font-size: clamp(2.15rem, 5.3vw, 4.6rem);
+  font-weight: 600;
+  line-height: 0.99;
+  letter-spacing: -0.045em;
+}
+
+.karkasShowcase {
+  display: grid;
+  align-items: end;
+  gap: var(--spacing-grid);
+  padding: clamp(0.625rem, 2vw, 1.5rem);
+}
+
+.karkasMobile {
+  width: min(100%, 12.5rem);
+  justify-self: center;
+}
+
+@media (min-width: 36rem) {
+  .karkasShowcase {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.23fr);
+  }
+
+  .karkasMobile {
+    justify-self: end;
+  }
+}
+
 @media (min-width: 48rem) {
+  .karkasFeatures {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .karkasFeatures li {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .karkasFeatures li p {
+    flex: 1;
+  }
+
   .project {
     column-gap: var(--spacing-grid);
     row-gap: 2rem;
@@ -47,5 +95,12 @@
 
   .split .summary {
     padding-right: var(--spacing-grid);
+  }
+}
+
+@media (min-width: 64rem) {
+  .karkasIntro {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    align-items: center;
   }
 }

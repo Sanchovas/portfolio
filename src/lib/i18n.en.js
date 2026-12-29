@@ -129,6 +129,31 @@ export const en = {
     desktop: 'Desktop homepage',
     mobile: 'Mobile version',
     projects: {
+      karkas: {
+        name: 'KARKAS FURNITURE',
+        description: 'A made-to-measure furniture catalog that lets customers choose a product, configure it, and send an inquiry with an estimate.',
+        adminLink: 'Try the admin demo',
+        demoNote: 'The demo stores catalog changes and test inquiries in your browser. The server version is implemented and has no public deployment.',
+        homeAlt: 'KARKAS FURNITURE homepage with an interior photo and links to browse products and get an estimate',
+        mobileAlt: 'KARKAS FURNITURE mobile homepage with a browse products button and a list of categories',
+        features: {
+          catalog: {
+            title: 'Searchable product catalog',
+            benefit: 'Shoppers can narrow the range by category, material, and budget, then compare products using their detail pages.',
+            alt: 'KARKAS catalog with a search field, filters, and product photos',
+          },
+          configurator: {
+            title: 'Product configurator with estimates',
+            benefit: 'Customers choose dimensions and materials. The inquiry includes their selections and estimate, making it easier to discuss the order.',
+            alt: 'KARKAS configurator with a wardrobe drawing and cabinet front options',
+          },
+          admin: {
+            title: 'Catalog and inquiry management',
+            benefit: 'The manufacturer can update products, prices, and photos and track inquiry status from one dashboard.',
+            alt: 'Products section of the KARKAS admin demo, showing the product list and edit actions',
+          },
+        },
+      },
       kontur: {
         name: 'KONTUR',
         field: 'RENOVATION',
