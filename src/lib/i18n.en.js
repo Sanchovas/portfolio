@@ -88,36 +88,46 @@ export const en = {
     },
   },
   advantages: {
-    label: 'Advantages',
-    title1: 'Fast, direct',
-    title2: 'with leads straight to Telegram.',
-    intro:
-      'No studio bureaucracy or long approval chains. You deal directly with the person who builds the site.',
-    speed: {
-      tag: 'Speed',
-      heading: 'Speed: 3–5 days',
-      text: 'From brief to a live site in your browser. AI handles the routine; I take care of structure, design and launch.',
-      sprintLabel: 'Sprint / 5 steps',
-      sprintValue: '3–5 days',
-      steps: ['Brief', 'Prototype', 'Design', 'Build', 'Launch'],
-    },
-    direct: {
-      tag: 'No middlemen',
-      heading: 'Direct work without studio markups',
-      text: 'You talk to me, not to managers. Fast decisions, honest pricing and no “I’ll pass it on to the team”.',
-      chainOld: 'Studio → manager → contractor',
-      chainNew: 'You → Aleksandr',
-      footnote: '0 managers · 0 studio markups',
+    services: {
+      label: 'Website formats',
+      title: 'Websites built around your business.',
+      items: {
+        landing: {
+          title: 'Landing page',
+          description: 'Showcase a service or offer on a single page and give visitors a direct way to send an inquiry.',
+        },
+        corporate: {
+          title: 'Corporate website',
+          description: 'Give your company, services, and projects dedicated pages so prospects can see your experience before getting in touch.',
+        },
+        catalog: {
+          title: 'Catalog website',
+          description: 'Show your range on dedicated product pages. Search and filters help customers find the right model and ask about it.',
+        },
+      },
     },
     automation: {
-      tag: 'Automation',
-      heading: 'Quizzes and leads — straight to Telegram',
-      text: 'I connect a quiz, form or calculator. Every lead lands in Telegram instantly with the client’s details — no spreadsheets, email or lost enquiries.',
-      bullets: [
-        'Quiz with price calculation',
-        'Instant Telegram notifications',
-        'All client details in one message',
-      ],
+      label: 'Automation',
+      title: 'More than a website.',
+      intro: 'Your site helps you handle inquiries and simplifies day-to-day work for your team.',
+      items: {
+        calculators: {
+          title: 'Interactive calculators',
+          description: 'Customers get a preliminary estimate on their own. Your team receives their selections with the inquiry and can discuss the details right away.',
+        },
+        leads: {
+          title: 'Inquiries in Telegram or a CRM',
+          description: 'Receive contact and order details in your team chat or track inquiries through your CRM without copying data from the form.',
+        },
+        catalog: {
+          title: 'Catalog management',
+          description: 'Add products, change prices, and update photos from the admin panel without waiting on a developer.',
+        },
+        integrations: {
+          title: 'Integrations',
+          description: 'I connect services based on the agreed scope. For instance, syncing with your accounting system can cut manual data entry.',
+        },
+      },
     },
   },
   work: {
@@ -270,30 +280,6 @@ export const en = {
     paymentText:
       'First, I build a free prototype of the first screen for your business. If you like it, you pay a 50% deposit, I finish the whole site and show it in the browser, and after acceptance you pay the remaining 50%.',
     cta: 'Discuss a project',
-  },
-  telegram: {
-    panelLabel: 'Telegram / Bot',
-    live: 'Live',
-    windowAria: 'Telegram chat preview',
-    chatName: 'Website leads',
-    botLabel: 'bot',
-    today: 'Today',
-    message: {
-      title: 'Custom kitchen · quiz',
-      rows: [
-        { label: 'Type', value: 'Custom kitchen' },
-        { label: 'Dimensions', value: '3.2 m / MDF + enamel' },
-        { label: 'Countertop', value: 'Quartz' },
-        { label: 'Client', value: 'Anna' },
-        { label: 'Phone', value: '+7 (999) xxx-xx-42', mono: true },
-      ],
-      totalLabel: 'Estimate',
-      totalValue: '196,000 ₽',
-    },
-    time: '14:32',
-    delivered: 'delivered · 0.8 sec',
-    source: 'Source: website quiz',
-    recipient: 'Recipient: your Telegram',
   },
   footer: {
     label: 'Contacts',
