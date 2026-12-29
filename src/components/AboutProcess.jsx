@@ -1,9 +1,9 @@
-import { ArrowUpRight, Check } from 'lucide-react';
 import { useApp } from '../lib/app-context';
 import Reveal from './Reveal';
 import BrandLogo from './BrandLogo';
 import SectionLabel from './SectionLabel';
 import Tag from './ui/Tag';
+import Pricing from './Pricing';
 
 function DetailSectionHeader({ tag, title, description, descriptionWidth }) {
   return (
@@ -22,7 +22,6 @@ function DetailSectionHeader({ tag, title, description, descriptionWidth }) {
 export default function AboutProcess() {
   const { t } = useApp();
   const a = t.about;
-  const p = t.pricing;
 
   return (
     <section id="about" className="border-t border-line py-section">
@@ -110,98 +109,7 @@ export default function AboutProcess() {
           </ol>
         </div>
 
-        <div id="pricing" className="mt-section border-t border-line pt-12 lg:pt-16">
-          <DetailSectionHeader
-            tag={p.tag}
-            title={p.title}
-            description={p.intro}
-            descriptionWidth="max-w-[26rem]"
-          />
-
-          <div className="mt-8 grid gap-grid lg:grid-cols-12">
-            <Reveal className="lg:col-span-5">
-              <article className="card lift flex h-full flex-col p-card">
-                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-                  <span className="mono-label text-accent-dark">
-                    {p.priceTag}
-                  </span>
-                  <span className="mono-label text-muted">
-                    {p.termLabel} · {p.termValue}
-                  </span>
-                </div>
-
-                <p className="mt-7 text-body font-medium text-ink">{p.priceTitle}</p>
-                <p className="mt-2 text-h2 text-ink">
-                  {p.priceFrom}
-                </p>
-                <p className="mt-3 text-small text-muted">{p.priceNote}</p>
-
-                <h3 className="mt-6 text-body font-semibold text-ink">{p.includedTitle}</h3>
-                <ul className="mt-3 space-y-3">
-                  {p.includedItems.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-small text-ink">
-                      <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center bg-accent text-on-accent" aria-hidden="true">
-                        <Check size={11} strokeWidth={2.6} />
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-auto pt-6">
-                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line pt-4">
-                    <span className="mono-label text-muted">
-                      {p.termLabel}
-                    </span>
-                    <span className="mono-label text-accent-dark">
-                      {p.termValue}
-                    </span>
-                  </div>
-                </div>
-              </article>
-            </Reveal>
-
-            <Reveal className="lg:col-span-7" delay={90}>
-              <article className="card lift flex h-full flex-col p-card">
-                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-                  <span className="mono-label text-accent-dark">
-                    {p.paymentTag}
-                  </span>
-                  <Tag tone="accent">{p.paymentBadge}</Tag>
-                </div>
-
-                <ol className="mt-6 grid gap-2 sm:grid-cols-3">
-                  {p.paymentSteps.map((step) => (
-                    <li key={step.number} className="border border-line bg-canvas p-4">
-                      <span className="mono-label text-muted">
-                        {step.number}
-                      </span>
-                      <span className="mt-2 block text-small font-semibold text-ink">
-                        {step.title}
-                      </span>
-                      <span className="mt-1.5 block text-caption text-muted">
-                        {step.note}
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-
-                <p className="mt-5 text-body text-muted">{p.paymentText}</p>
-
-                <div className="mt-auto pt-6">
-                  <a href="#contact" className="btn btn-primary group w-full sm:w-auto">
-                    {p.cta}
-                    <ArrowUpRight
-                      size={16}
-                      aria-hidden="true"
-                      className="transition-transform duration-150 ease-out-expo motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-                    />
-                  </a>
-                </div>
-              </article>
-            </Reveal>
-          </div>
-        </div>
+        <Pricing />
       </div>
     </section>
   );
