@@ -17,7 +17,7 @@ function Logo({ onClick }) {
       href="#top"
       onClick={onClick}
       className="group flex shrink-0 items-center gap-2 max-[359px]:gap-1.5 sm:gap-2.5"
-      aria-label={t.header.logoAria}
+      aria-description={t.header.backToTop}
     >
       <BrandLogo className="h-6 sm:h-7" />
       <span className="flex flex-col gap-0.5 whitespace-nowrap leading-none">
@@ -66,12 +66,13 @@ function LangSwitch() {
     <button
       type="button"
       onClick={() => setLang(lang === 'ru' ? 'en' : 'ru')}
-      aria-label={t.ui.langLabel}
+      aria-description={`${t.ui.langLabel}. ${t.ui.currentLanguage(lang.toUpperCase())}`}
       title={t.ui.langLabel}
       className="relative flex h-10 shrink-0 cursor-pointer items-center border border-line-interactive bg-paper/60 p-0.5 transition-colors duration-150 ease-out-expo hover:border-ink hover:bg-paper focus-visible:z-10"
     >
-      <span className="relative flex h-full items-center" aria-hidden="true">
+      <span className="relative flex h-full items-center">
         <span
+          aria-hidden="true"
           className={`absolute inset-y-0 left-0 w-1/2 bg-ink transition-[translate,background-color] duration-150 ease-out-expo ${lang === 'en' ? 'translate-x-full' : 'translate-x-0'}`}
         />
         {LANGS.map((code) => (
@@ -95,6 +96,26 @@ export default function Header() {
   const headerRef = useRef(null);
   const menuPanelRef = useRef(null);
   const menuButtonRef = useRef(null);
+
+  useEffect(() => {
+    const keepFocusVisible = (event) => {
+      const target = event.target;
+      if (target.tabIndex < 0 || !target.closest('main, footer') || !target.matches(':focus-visible')) return;
+
+      window.requestAnimationFrame(() => {
+        if (document.activeElement !== target) return;
+
+        const visibleTop = headerRef.current.getBoundingClientRect().bottom + 8;
+        const targetTop = target.getBoundingClientRect().top;
+        if (targetTop < visibleTop) {
+          window.scrollBy({ top: targetTop - visibleTop, behavior: 'instant' });
+        }
+      });
+    };
+
+    document.addEventListener('focusin', keepFocusVisible);
+    return () => document.removeEventListener('focusin', keepFocusVisible);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -150,10 +171,15 @@ export default function Header() {
   const handleMobileNav = (event, href) => {
     event.preventDefault();
     setMenuOpen(false);
-    menuButtonRef.current?.focus({ preventScroll: true });
 
     window.requestAnimationFrame(() => {
-      document.querySelector(href)?.scrollIntoView({ block: 'start' });
+      const section = document.querySelector(href);
+      const heading = section?.querySelector('h2');
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+      section?.scrollIntoView({ block: 'start' });
       window.history.replaceState(null, '', href);
     });
   };

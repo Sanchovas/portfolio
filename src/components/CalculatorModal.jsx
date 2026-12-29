@@ -1,31 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Send, X } from 'lucide-react';
+import { Copy, Send, X } from 'lucide-react';
 import { TELEGRAM_URL } from '../lib/constants';
 import { useApp } from '../lib/app-context';
 import IconButton from './ui/IconButton';
 
-const fieldClass =
-  'mt-2 w-full rounded-[2px] border border-line-interactive bg-canvas px-3.5 py-3 text-small text-ink placeholder:text-muted transition-colors duration-150 ease-out-expo focus:border-accent';
-
-export default function CalculatorModal({ initialComment, onClose }) {
+export default function CalculatorModal({ estimate, onClose }) {
   const { t } = useApp();
   const m = t.calc.modal;
-  const [name, setName] = useState('');
-  const [contact, setContact] = useState('');
-  const [comment, setComment] = useState(initialComment);
-  const [error, setError] = useState('');
+  const [copyStatus, setCopyStatus] = useState('');
 
   const dialogRef = useRef(null);
-  const nameRef = useRef(null);
-  const contactRef = useRef(null);
+  const copyRef = useRef(null);
+  const estimateRef = useRef(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    nameRef.current?.focus();
+    copyRef.current?.focus();
 
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -35,11 +29,7 @@ export default function CalculatorModal({ initialComment, onClose }) {
 
       if (event.key !== 'Tab' || !dialogRef.current) return;
 
-      const focusable = dialogRef.current.querySelectorAll(
-        'button, input, textarea, a[href], [tabindex]:not([tabindex="-1"])',
-      );
-      if (!focusable.length) return;
-
+      const focusable = dialogRef.current.querySelectorAll('button, textarea, a[href]');
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
 
@@ -59,24 +49,16 @@ export default function CalculatorModal({ initialComment, onClose }) {
     };
   }, []);
 
-  const telegramHref = `${TELEGRAM_URL}?text=${encodeURIComponent(
-    m.message(name.trim(), contact.trim(), comment.trim()),
-  )}`;
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    const trimmedName = name.trim();
-    const trimmedContact = contact.trim();
-
-    if (!trimmedName || !trimmedContact) {
-      setError(m.required);
-      if (!trimmedName) nameRef.current?.focus();
-      else contactRef.current?.focus();
-      return;
+  const copyEstimate = async () => {
+    try {
+      await navigator.clipboard.writeText(estimate);
+      setCopyStatus('copied');
+    } catch {
+      const field = estimateRef.current;
+      field?.focus();
+      field?.select();
+      setCopyStatus('copyFallback');
     }
-
-    setError('');
-    window.open(telegramHref, '_blank', 'noopener,noreferrer');
   };
 
   const modal = (
@@ -91,6 +73,7 @@ export default function CalculatorModal({ initialComment, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="calc-modal-title"
+        aria-describedby="calc-modal-intro"
         className="modal-panel relative max-h-[calc(100dvh-1.5rem)] w-full max-w-[540px] overflow-y-auto rounded-[3px] border border-line bg-paper shadow-[0_36px_80px_-32px_rgba(23,23,23,0.55)]"
       >
         <div className="flex items-center justify-between gap-3 border-b border-line bg-canvas/70 px-card-sm py-3">
@@ -107,84 +90,40 @@ export default function CalculatorModal({ initialComment, onClose }) {
           </IconButton>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-card-sm" noValidate>
-          <h2
-            id="calc-modal-title"
-            className="text-h3 text-ink"
-          >
+        <div className="p-card-sm">
+          <h2 id="calc-modal-title" className="text-h3 text-ink">
             {m.title}
           </h2>
-          <p className="mt-2.5 text-small text-muted">{m.intro}</p>
-
-          <div className="mt-5 grid gap-4">
-            <div>
-              <label htmlFor="calc-name" className="text-small font-medium text-ink">
-                {m.nameLabel}
-              </label>
-              <input
-                ref={nameRef}
-                id="calc-name"
-                name="name"
-                type="text"
-                autoComplete="name"
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                placeholder={m.namePlaceholder}
-                className={fieldClass}
-              />
-            </div>
-
-            <div>
-              <label htmlFor="calc-contact" className="text-small font-medium text-ink">
-                {m.contactLabel}
-              </label>
-              <input
-                ref={contactRef}
-                id="calc-contact"
-                name="contact"
-                type="text"
-                autoComplete="tel"
-                value={contact}
-                onChange={(event) => setContact(event.target.value)}
-                placeholder={m.contactPlaceholder}
-                className={fieldClass}
-              />
-            </div>
-
-            <div>
-              <label htmlFor="calc-comment" className="text-small font-medium text-ink">
-                {m.commentLabel}
-              </label>
-              <textarea
-                id="calc-comment"
-                name="comment"
-                rows={8}
-                value={comment}
-                onChange={(event) => setComment(event.target.value)}
-                className={`${fieldClass} resize-y`}
-              />
-            </div>
-          </div>
-
-          {error ? (
-            <p role="alert" className="mt-4 text-small font-medium text-accent-dark">
-              {error}
-            </p>
-          ) : null}
-
-          <button type="submit" className="btn btn-accent group mt-5 w-full">
-            <Send
-              size={16}
-              aria-hidden="true"
-              className="transition-transform duration-150 ease-out-expo motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-            />
-            {m.send}
-          </button>
-
-          <p className="mt-3 text-center text-caption text-muted">
-            {m.sendNote}
+          <p id="calc-modal-intro" className="mt-2.5 text-small text-muted">
+            {m.intro}
           </p>
-        </form>
+
+          <label htmlFor="calc-estimate" className="mt-5 block text-small font-medium text-ink">
+            {m.estimateLabel}
+          </label>
+          <textarea
+            ref={estimateRef}
+            id="calc-estimate"
+            rows={7}
+            readOnly
+            value={estimate}
+            className="mt-2 w-full resize-y rounded-[2px] border border-line-interactive bg-canvas px-3.5 py-3 text-small text-ink"
+          />
+
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+            <button type="button" ref={copyRef} onClick={copyEstimate} className="btn btn-accent flex-1">
+              <Copy size={16} aria-hidden="true" />
+              {m.copy}
+            </button>
+            <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="btn btn-outline flex-1">
+              <Send size={16} aria-hidden="true" />
+              {m.telegram}
+            </a>
+          </div>
+          <p role="status" className="mt-3 min-h-[1.25rem] text-small text-muted">
+            {copyStatus && m[copyStatus]}
+          </p>
+        </div>
       </div>
     </div>
   );

@@ -44,7 +44,7 @@ export default function Footer() {
           <a
             href="#top"
             className="inline-flex min-h-11 w-fit items-center gap-2.5 hover:text-accent-dark"
-            aria-label={t.header.logoAria}
+            aria-description={t.header.backToTop}
           >
             <BrandLogo className="h-5" />
             <span className="text-small font-semibold">{t.brand.name}</span>

@@ -446,8 +446,7 @@ export default function KitchenCalculator() {
     ADDONS.filter((addon) => addons[addon.id])
       .map((addon) => c.addons[addon.id])
       .join(', ') || c.modal.params.addonsNone;
-  const modalComment = [
-    c.modal.commentIntro,
+  const estimate = [
     `• ${c.modal.params.layout}: ${c.layouts[layoutId]}`,
     `• ${c.modal.params.length}: ${lengthLabel}`,
     `• ${c.modal.params.height}: ${c.heights[heightId]}`,
@@ -676,15 +675,14 @@ export default function KitchenCalculator() {
                 {c.total}
               </p>
               <p
-                key={price}
                 aria-live="polite"
                 aria-atomic="true"
-                className="price-pop mt-1 flex items-baseline gap-1.5 text-h3 tabular-nums text-ink"
+                className="mt-1 text-h3 tabular-nums text-ink"
               >
-                <span className="whitespace-nowrap">
-                  {numberFormatter.format(price)}
+                <span key={price} className="price-pop flex items-baseline gap-1.5">
+                  <span className="whitespace-nowrap">{numberFormatter.format(price)}</span>{' '}
+                  <span className="text-lead font-medium text-accent-dark">₽</span>
                 </span>
-                <span className="text-lead font-medium text-accent-dark">₽</span>
               </p>
             </div>
 
@@ -707,7 +705,7 @@ export default function KitchenCalculator() {
       </div>
 
       {modalOpen ? (
-        <CalculatorModal key={lang} initialComment={modalComment} onClose={closeModal} />
+        <CalculatorModal key={lang} estimate={estimate} onClose={closeModal} />
       ) : null}
     </div>
   );

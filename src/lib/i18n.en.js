@@ -11,6 +11,7 @@ export const en = {
     themeToDark: 'Switch to dark theme',
     themeToLight: 'Switch to light theme',
     langLabel: 'Site language',
+    currentLanguage: (code) => `Current language is ${code}`,
     display: 'Theme & language',
   },
   nav: {
@@ -21,7 +22,7 @@ export const en = {
     pricing: 'Pricing',
   },
   header: {
-    logoAria: 'Aleksandr — back to top',
+    backToTop: 'back to top',
     menuLabel: 'Site menu',
     closeMenu: 'Close menu',
     openMenu: 'Open menu',
@@ -60,16 +61,11 @@ export const en = {
     cta: 'Discuss the estimate',
     note: 'An example calculator for a furniture company’s website.',
     modal: {
-      label: 'Estimate request',
+      label: 'Kitchen estimate',
       close: 'Close dialog',
       title: 'Discuss the estimate',
-      intro: 'Add your contact details and open a draft with the estimate to discuss a calculator for your website.',
-      nameLabel: 'Name',
-      namePlaceholder: 'How should I address you',
-      contactLabel: 'Telegram or phone',
-      contactPlaceholder: '@username or +7 999 000-00-00',
-      commentLabel: 'Comment with your calculator settings',
-      commentIntro: 'Hello! I’d like to discuss a website for a furniture company.\n\nCalculator estimate:',
+      intro: 'This is a demo estimate. Copy the estimate, open Telegram, and paste the text into a message.',
+      estimateLabel: 'Estimate details',
       params: {
         layout: 'Layout',
         length: 'Length',
@@ -79,11 +75,10 @@ export const en = {
         addonsNone: 'no extra options',
         price: 'Estimated price',
       },
-      send: 'Open draft in Telegram',
-      sendNote: 'Telegram opens a draft for you to review and send when you’re ready.',
-      required: 'Please enter your name and contact details so I can reply.',
-      message: (name, contact, comment) =>
-        `Name: ${name}\nContact: ${contact}\n\n${comment}`,
+      copy: 'Copy estimate',
+      telegram: 'Open Telegram',
+      copied: 'Estimate copied.',
+      copyFallback: 'The text is selected. Copy it manually.',
     },
   },
   advantages: {

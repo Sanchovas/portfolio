@@ -480,8 +480,8 @@
       to right,
       var(--color-accent) 0,
       var(--color-accent) var(--fill),
-      var(--color-line-strong) var(--fill),
-      var(--color-line-strong) 100%
+      var(--color-line-interactive) var(--fill),
+      var(--color-line-interactive) 100%
     );
   }
 
@@ -518,7 +518,7 @@
     width: 100%;
     height: 2px;
     border-radius: 0;
-    background: var(--color-line-strong);
+    background: var(--color-line-interactive);
   }
 
   .range-input::-moz-range-progress {
@@ -557,20 +557,6 @@
     box-shadow:
       0 0 0 2px var(--color-paper),
       0 0 0 4px var(--color-accent);
-  }
-
-  .dark .range-input::-webkit-slider-runnable-track {
-    background: linear-gradient(
-      to right,
-      var(--color-accent) 0,
-      var(--color-accent) var(--fill),
-      var(--color-line-strong) var(--fill),
-      var(--color-line-strong) 100%
-    );
-  }
-
-  .dark .range-input::-moz-range-track {
-    background: var(--color-line-strong);
   }
 }
 

@@ -11,6 +11,7 @@ export const ru = {
     themeToDark: 'Включить тёмную тему',
     themeToLight: 'Включить светлую тему',
     langLabel: 'Язык сайта',
+    currentLanguage: (code) => `Текущий язык — ${code}`,
     display: 'Тема и язык',
   },
   nav: {
@@ -21,7 +22,7 @@ export const ru = {
     pricing: 'Стоимость',
   },
   header: {
-    logoAria: 'Александр — к началу страницы',
+    backToTop: 'к началу страницы',
     menuLabel: 'Меню сайта',
     closeMenu: 'Закрыть меню',
     openMenu: 'Открыть меню',
@@ -60,16 +61,11 @@ export const ru = {
     cta: 'Обсудить расчёт',
     note: 'Пример калькулятора для сайта мебельной компании.',
     modal: {
-      label: 'Заявка на расчёт',
+      label: 'Расчёт кухни',
       close: 'Закрыть окно',
       title: 'Обсудить расчёт',
-      intro: 'Оставьте контакты и откройте черновик сообщения с расчётом, чтобы обсудить такой калькулятор для вашего сайта.',
-      nameLabel: 'Имя',
-      namePlaceholder: 'Как к вам обращаться',
-      contactLabel: 'Telegram или телефон',
-      contactPlaceholder: '@username или +7 999 000-00-00',
-      commentLabel: 'Комментарий с параметрами расчёта',
-      commentIntro: 'Здравствуйте! Хочу обсудить сайт для мебельной компании.\n\nРасчёт из калькулятора:',
+      intro: 'Это демонстрационный расчёт. Скопируйте расчёт, откройте Telegram и вставьте текст в сообщение.',
+      estimateLabel: 'Параметры расчёта',
       params: {
         layout: 'Конфигурация',
         length: 'Длина',
@@ -79,11 +75,10 @@ export const ru = {
         addonsNone: 'без дополнительных опций',
         price: 'Предварительная стоимость',
       },
-      send: 'Открыть черновик в Telegram',
-      sendNote: 'В Telegram откроется черновик. Вы сможете проверить его и отправить вручную.',
-      required: 'Укажите имя и контакт, чтобы я мог ответить.',
-      message: (name, contact, comment) =>
-        `Имя: ${name}\nКонтакт: ${contact}\n\n${comment}`,
+      copy: 'Скопировать расчёт',
+      telegram: 'Открыть Telegram',
+      copied: 'Расчёт скопирован.',
+      copyFallback: 'Текст выделен. Скопируйте его вручную.',
     },
   },
   advantages: {
