@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowUpRight, Moon, Send, Sun } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Moon, Sun } from 'lucide-react';
 import { useApp } from '../lib/app-context';
-import { NAV_LINKS, TELEGRAM_URL } from '../lib/constants';
+import { NAV_LINKS } from '../lib/constants';
 import { LANGS } from '../lib/i18n';
 import BrandLogo from './BrandLogo';
 import IconButton from './ui/IconButton';
@@ -191,13 +191,12 @@ export default function Header() {
 
         <div className="pt-6 sm:pt-8">
           <a
-            href={TELEGRAM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#contact"
+            onClick={(event) => handleMobileNav(event, '#contact')}
             className="btn btn-accent w-full sm:w-auto"
           >
-            <Send size={16} aria-hidden="true" />
-            {t.header.telegramCta}
+            {t.header.contact}
+            <ArrowDown size={16} aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -228,18 +227,11 @@ export default function Header() {
             </div>
 
             <a
-              href={TELEGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t.header.telegramCta}
-              className="btn btn-accent group hidden !min-h-10 px-0 py-2 min-[380px]:inline-flex max-sm:w-10 sm:ml-2 sm:px-4"
+              href="#contact"
+              className="btn btn-accent hidden !min-h-10 px-4 py-2 min-[1200px]:inline-flex"
             >
-              <span className="hidden sm:inline">{t.header.contact}</span>
-              <Send
-                size={14}
-                aria-hidden="true"
-                className="transition-transform duration-150 ease-out-expo motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-              />
+              {t.header.contact}
+              <ArrowDown size={14} aria-hidden="true" />
             </a>
 
             <IconButton

@@ -15,7 +15,7 @@ export const KONTUR_REMONT_CODE_URL = 'https://github.com/Sanchovas/kontur-remon
 export const NAV_LINKS = [
   { key: 'work', href: '#work' },
   { key: 'advantages', href: '#advantages' },
-  { key: 'about', href: '#about' },
-  { key: 'process', href: '#process' },
   { key: 'pricing', href: '#pricing' },
+  { key: 'process', href: '#process' },
+  { key: 'about', href: '#about' },
 ];
