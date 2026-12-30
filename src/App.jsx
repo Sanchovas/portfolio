@@ -12,6 +12,21 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
+    const root = document.documentElement;
+    // WebKit can match :focus-visible on a fragment target after a pointer click.
+    const usePointer = () => { root.dataset.pointerInput = ''; };
+    const useKeyboard = () => { delete root.dataset.pointerInput; };
+
+    document.addEventListener('pointerdown', usePointer, true);
+    document.addEventListener('keydown', useKeyboard, true);
+    return () => {
+      document.removeEventListener('pointerdown', usePointer, true);
+      document.removeEventListener('keydown', useKeyboard, true);
+      useKeyboard();
+    };
+  }, []);
+
+  useEffect(() => {
     const hash = window.location.hash;
     if (!hash) return undefined;
 

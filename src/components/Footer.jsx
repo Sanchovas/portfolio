@@ -1,6 +1,6 @@
-import { ArrowUpRight, Send } from 'lucide-react';
+import { ArrowUp, Send } from 'lucide-react';
 import { useApp } from '../lib/app-context';
-import { GITHUB_URL, NAV_LINKS, TELEGRAM_URL } from '../lib/constants';
+import { NAV_LINKS, TELEGRAM_URL } from '../lib/constants';
 import BrandLogo from './BrandLogo';
 import Reveal from './Reveal';
 
@@ -21,24 +21,24 @@ export default function Footer({ inert }) {
         <Reveal
           as="section"
           aria-labelledby="contact-title"
-          className="grid gap-6 py-section lg:grid-cols-12 lg:items-end lg:gap-grid"
+          className="grid gap-6 py-section lg:grid-cols-12 lg:gap-grid"
         >
-          <h2 id="contact-title" className="max-w-[16ch] text-h1 text-balance lg:col-span-6">
+          <h2 id="contact-title" className="max-w-[16ch] text-h1 text-balance lg:col-span-6 lg:self-center">
             {f.title}
           </h2>
 
-          <div className="lg:col-span-5 lg:col-start-8">
+          <div className="lg:col-span-5 lg:col-start-8 lg:self-center">
             <p className="max-w-[43ch] text-lead text-ink-soft">{f.text}</p>
             <a
               href={TELEGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-accent group mt-6 w-full whitespace-normal text-center sm:w-auto"
+              className="btn btn-accent mt-6 w-full whitespace-normal text-center sm:w-auto"
             >
               <Send
                 size={16}
                 aria-hidden="true"
-                className="shrink-0 transition-transform duration-150 ease-out-expo motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                className="btn-icon-up-right shrink-0"
               />
               {f.telegramCta}
             </a>
@@ -69,13 +69,15 @@ export default function Footer({ inert }) {
           </nav>
 
           <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nav-link inline-flex min-h-11 w-fit items-center gap-1.5"
+            href="#top"
+            className="nav-link group inline-flex min-h-11 w-fit items-center gap-1.5"
           >
-            GitHub
-            <ArrowUpRight size={14} aria-hidden="true" />
+            {f.backToTop}
+            <ArrowUp
+              size={14}
+              className="transition-transform duration-250 ease-interactive motion-safe:group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
           </a>
 
           <p className="text-caption text-muted lg:col-span-full">{f.rights(year)}</p>

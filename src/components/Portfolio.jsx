@@ -11,15 +11,12 @@ import konturDesktop from '../assets/portfolio/kontur-desktop.webp';
 import konturDetail from '../assets/portfolio/kontur-detail.webp';
 import konturMobile from '../assets/portfolio/kontur-mobile.webp';
 import {
-  FORMA_KUHNI_CODE_URL,
   FORMA_KUHNI_DEMO_URL,
   KARKAS_MEBEL_ADMIN_URL,
   KARKAS_MEBEL_DEMO_URL,
-  KONTUR_REMONT_CODE_URL,
   KONTUR_REMONT_DEMO_URL,
 } from '../lib/constants';
 import { useApp } from '../lib/app-context';
-import { GithubIcon } from './icons';
 import Reveal from './Reveal';
 import SectionHeader from './ui/SectionHeader';
 import styles from './Portfolio.module.css';
@@ -29,7 +26,6 @@ const projects = [
     id: 'kontur',
     layout: 'panoramic',
     demoUrl: KONTUR_REMONT_DEMO_URL,
-    codeUrl: KONTUR_REMONT_CODE_URL,
     desktop: { src: konturDesktop, width: 1440, height: 900 },
     mobile: { src: konturMobile, width: 390, height: 875 },
     detail: { src: konturDetail, width: 578, height: 480 },
@@ -38,7 +34,6 @@ const projects = [
     id: 'forma',
     layout: 'split',
     demoUrl: FORMA_KUHNI_DEMO_URL,
-    codeUrl: FORMA_KUHNI_CODE_URL,
     desktop: { src: formaDesktop, width: 1440, height: 900 },
     mobile: { src: formaMobile, width: 390, height: 875 },
     detail: { src: formaDetail, width: 572, height: 480 },
@@ -82,19 +77,19 @@ function KarkasProject({ work }) {
             {work.demoLabel}
           </p>
           <h3 id="work-karkas-title" className={`${styles.karkasTitle} mt-3 text-ink`}>
-            {copy.name} <span className="whitespace-nowrap text-accent-dark">2.0</span>
+            {copy.name}
           </h3>
         </div>
         <div>
           <p className="max-w-[52ch] text-lead text-muted">{copy.description}</p>
-          <div className="mt-5 flex flex-wrap gap-2 sm:gap-3">
-            <a className="btn btn-primary gap-2 px-4" href={KARKAS_MEBEL_DEMO_URL} target="_blank" rel="noopener noreferrer">
-              {work.liveDemo}<span className="sr-only"> — {copy.name} 2.0</span>
-              <ArrowUpRight size={16} aria-hidden="true" />
+          <div className="mt-5 grid gap-2 min-[360px]:grid-cols-2 sm:gap-3 lg:flex lg:flex-wrap lg:items-stretch">
+            <a className="btn btn-primary gap-2 px-4 max-lg:whitespace-normal max-lg:px-2" href={KARKAS_MEBEL_DEMO_URL} target="_blank" rel="noopener noreferrer">
+              {work.liveDemo}<span className="sr-only"> — {copy.name}</span>
+              <ArrowUpRight size={16} className="btn-icon-up-right shrink-0" aria-hidden="true" />
             </a>
-            <a className="btn btn-outline gap-2 px-4" href={KARKAS_MEBEL_ADMIN_URL} target="_blank" rel="noopener noreferrer">
-              {copy.adminLink}<span className="sr-only"> — {copy.name} 2.0</span>
-              <ArrowUpRight size={16} aria-hidden="true" />
+            <a className="btn btn-outline gap-2 px-4 max-lg:whitespace-normal max-lg:px-2" href={KARKAS_MEBEL_ADMIN_URL} target="_blank" rel="noopener noreferrer">
+              {copy.adminLink}<span className="sr-only"> — {copy.name}</span>
+              <ArrowUpRight size={16} className="btn-icon-up-right shrink-0" aria-hidden="true" />
             </a>
           </div>
           <p className="mt-4 max-w-[60ch] text-small text-muted">{copy.demoNote}</p>
@@ -163,16 +158,10 @@ function Project({ project, work }) {
             </li>
           ))}
         </ul>
-        <div className="mt-6 flex flex-wrap gap-2 sm:gap-3">
-          <a className="btn btn-primary" href={project.demoUrl} target="_blank" rel="noopener noreferrer">
-            {work.liveDemo}<span className="sr-only"> — {copy.name} {copy.field}</span>
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-          <a className="btn btn-outline" href={project.codeUrl} target="_blank" rel="noopener noreferrer">
-            <GithubIcon className="size-4" aria-hidden="true" />
-            GitHub<span className="sr-only"> — {copy.name} {copy.field}</span>
-          </a>
-        </div>
+        <a className="btn btn-primary mt-6" href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+          {work.liveDemo}<span className="sr-only"> — {copy.name} {copy.field}</span>
+          <ArrowUpRight size={16} className="btn-icon-up-right shrink-0" aria-hidden="true" />
+        </a>
       </div>
 
       <ProjectImage image={project.detail} alt={copy.detailAlt} caption={copy.detailCaption} className={styles.detail} />

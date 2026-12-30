@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-export default function Reveal({ as: Tag = 'div', delay = 0, className = '', children, ...rest }) {
+export default function Reveal({ as: Tag = 'div', className = '', children, ...rest }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(() => typeof IntersectionObserver !== 'function');
 
@@ -22,7 +22,6 @@ export default function Reveal({ as: Tag = 'div', delay = 0, className = '', chi
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -6% 0px' },
     );
 
     observer.observe(node);
@@ -33,7 +32,6 @@ export default function Reveal({ as: Tag = 'div', delay = 0, className = '', chi
     <Tag
       ref={ref}
       className={`reveal ${visible ? 'is-visible' : ''} ${className}`}
-      style={{ '--reveal-delay': `${delay}ms` }}
       {...rest}
     >
       {children}

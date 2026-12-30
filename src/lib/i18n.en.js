@@ -38,7 +38,7 @@ export const en = {
     intro: 'I build turnkey landing pages, company websites and product catalogs. I add calculators, automate lead intake and launch your site on your own domain.',
     ctaPrimary: 'Discuss your project',
     ctaSecondary: 'View work',
-    terms: ['From ₽30,000', 'Free prototype', 'No mandatory subscription'],
+    terms: ['From ₽25,000', 'Free prototype', 'No mandatory subscription'],
   },
   calc: {
     cardTitle: 'Kitchen cost calculator',
@@ -65,7 +65,7 @@ export const en = {
       label: 'Kitchen estimate',
       close: 'Close dialog',
       title: 'Discuss the estimate',
-      intro: 'This is a demo estimate. Copy the estimate, open Telegram, and paste the text into a message.',
+      intro: 'This is a demo calculator, so your estimate isn’t sent automatically. You can copy it and send it yourself on Telegram.',
       estimateLabel: 'Estimate details',
       params: {
         layout: 'Layout',
@@ -207,7 +207,7 @@ export const en = {
       },
       agreement: {
         title: 'Agreement',
-        text: 'We agree on the price, timeline, features, and number of revisions. A 50% deposit is due before development.',
+        text: 'We agree on the price, timeline, features, and number of revisions. A 30% deposit is due before development.',
       },
       development: {
         title: 'Development',
@@ -215,7 +215,7 @@ export const en = {
       },
       testing: {
         title: 'Testing and sign-off',
-        text: 'I check the site across screen sizes and test the forms, integrations, and features. The remaining balance is due after sign-off.',
+        text: 'I check the site across screen sizes and test the forms, integrations, and features. The remaining 70% is due after sign-off.',
       },
       launch: {
         title: 'Launch',
@@ -252,7 +252,7 @@ export const en = {
       },
       payment: {
         question: 'How does payment work?',
-        answer: 'You pay 50% before development begins and 50% after sign-off.',
+        answer: 'You pay 30% before development begins and 70% after sign-off.',
       },
       prototype: {
         question: 'What is the free prototype?',
@@ -283,24 +283,24 @@ export const en = {
   pricing: {
     label: 'Pricing',
     title: 'Clear website pricing.',
-    intro: 'We’ll confirm the final price and timeline after discussing your project.',
+    intro: 'The agreed project specification defines the final scope of work. We’ll confirm the price and timeline after discussing your project.',
     from: 'from',
     plans: {
       landing: {
         title: 'Landing page',
         duration: 'Approx. 3–5 business days',
-        items: ['One page with up to 12 sections', 'A showcase for a service or product'],
+        items: ['Single-page website', 'A showcase for a service or product'],
       },
       corporate: {
         title: 'Corporate website',
         duration: 'Approx. 5–10 business days',
-        items: ['Up to 10 informational pages', 'Sections for your company, services, and projects'],
+        items: ['Multi-page website', 'Sections for your company, services, and projects'],
       },
       catalog: {
         title: 'Product catalog',
         duration: 'Approx. 7–14 business days',
         items: [
-          'Up to 10 informational pages and 30 products at launch',
+          'Company pages and initial catalog setup',
           'Categories, search, filters, and product pages',
           'Admin panel to manage products',
         ],
@@ -318,7 +318,7 @@ export const en = {
     termsTitle: 'Project terms',
     terms: [
       { title: 'Free prototype', description: 'I’ll design the first screen before development begins.' },
-      { title: '50/50 payment', description: '50% before development and 50% after sign-off. The site is handed over after full payment.' },
+      { title: '30/70 payment', description: '30% before development and 70% after sign-off. The site is handed over after full payment.' },
       { title: 'Separate costs', description: 'You pay for hosting, the domain, and paid third-party services separately.' },
     ],
     cta: 'Discuss a project',
@@ -329,6 +329,7 @@ export const en = {
     telegramCta: 'Discuss your project on Telegram',
     note: 'No obligation. Talk directly with the developer.',
     navAria: 'Footer navigation',
+    backToTop: 'Back to top',
     rights: (year) => `© ${year} Aleksandr`,
   },
 };

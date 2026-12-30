@@ -79,10 +79,15 @@ export default function AboutProcess() {
 
           <Reveal className="divide-y divide-line border-y border-line-strong lg:col-span-8">
             {Object.entries(faq.items).map(([key, item]) => (
-              <details key={key} name="portfolio-faq" className="group open:bg-paper">
-                <summary className="grid min-h-14 cursor-pointer list-none scroll-mt-24 scroll-mb-6 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-3 py-4 text-body font-semibold text-ink hover:text-accent-dark focus-visible:-outline-offset-2 focus-visible:outline-accent-dark sm:px-5 [&::-webkit-details-marker]:hidden">
+              <details key={key} name="portfolio-faq" className="group transition-colors duration-250 ease-interactive open:bg-paper">
+                <summary className="grid min-h-14 cursor-pointer list-none scroll-mt-24 scroll-mb-6 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-3 py-4 text-body font-semibold text-ink transition-colors duration-250 ease-interactive hover:text-accent-dark focus-visible:-outline-offset-2 focus-visible:outline-accent-dark sm:px-5 [&::-webkit-details-marker]:hidden">
                   {item.question}
-                  <ChevronDown size={20} strokeWidth={1.6} className="text-accent-dark group-open:rotate-180" aria-hidden="true" />
+                  <ChevronDown
+                    size={20}
+                    strokeWidth={1.6}
+                    className="text-accent-dark transition-transform duration-250 ease-interactive group-open:rotate-180"
+                    aria-hidden="true"
+                  />
                 </summary>
                 <p className="max-w-[66ch] px-3 pb-5 text-body text-muted sm:px-5">{item.answer}</p>
               </details>

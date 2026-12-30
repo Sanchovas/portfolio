@@ -495,7 +495,7 @@ export default function KitchenCalculator() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => selectLayout(id)}
-                  className={`flex h-9 items-center justify-center gap-1.5 rounded-[1px] px-1 text-caption font-medium leading-none transition-colors duration-150 ease-out-expo xl:text-small ${
+                  className={`flex h-9 items-center justify-center gap-1.5 rounded-[1px] px-1 text-caption font-medium leading-none transition-colors duration-250 ease-interactive xl:text-small ${
                     active
                       ? 'bg-ink text-canvas'
                       : 'text-muted hover:bg-paper hover:text-ink'
@@ -584,7 +584,7 @@ export default function KitchenCalculator() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setHeightId(item.id)}
-                    className={`h-8 rounded-[1px] px-1 text-caption font-medium leading-none transition-colors duration-150 ease-out-expo sm:text-small ${
+                    className={`h-8 rounded-[1px] px-1 text-caption font-medium leading-none transition-colors duration-250 ease-interactive sm:text-small ${
                       active
                         ? 'bg-ink text-canvas'
                         : 'text-muted hover:bg-paper hover:text-ink'
@@ -615,7 +615,7 @@ export default function KitchenCalculator() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setFacadeId(item.id)}
-                    className={`h-9 rounded-[1px] border px-1 text-caption font-medium transition-colors duration-150 ease-out-expo sm:text-small ${
+                    className={`h-9 rounded-[1px] border px-1 text-caption font-medium transition-colors duration-250 ease-interactive sm:text-small ${
                       active
                         ? 'border-ink bg-ink text-canvas'
                         : 'border-line-interactive bg-paper text-muted hover:border-ink hover:text-ink'
@@ -638,7 +638,7 @@ export default function KitchenCalculator() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => toggleAddon(addon.id)}
-                  className={`flex items-center gap-2.5 rounded-[2px] border px-3 py-2.5 text-left transition-colors duration-150 ease-out-expo ${
+                  className={`flex items-center gap-2.5 rounded-[2px] border px-3 py-2.5 text-left transition-colors duration-250 ease-interactive ${
                     active
                       ? 'border-ink/25 bg-canvas'
                       : 'border-line-interactive bg-paper hover:border-ink'
@@ -646,7 +646,7 @@ export default function KitchenCalculator() {
                 >
                   <span
                     aria-hidden="true"
-                    className={`grid h-4 w-4 shrink-0 place-items-center rounded-[1px] border transition-colors duration-150 ease-out-expo ${
+                    className={`grid h-4 w-4 shrink-0 place-items-center rounded-[1px] border transition-colors duration-250 ease-interactive ${
                       active
                         ? 'border-accent bg-accent text-on-accent'
                         : 'border-line-interactive bg-paper text-transparent'
@@ -690,13 +690,13 @@ export default function KitchenCalculator() {
               type="button"
               onClick={() => setModalOpen(true)}
               aria-haspopup="dialog"
-              className="btn btn-outline group w-full px-4 min-[480px]:w-auto"
+              className="btn btn-outline w-full px-4 min-[480px]:w-auto"
             >
               {c.cta}
               <ArrowUpRight
                 size={15}
                 aria-hidden="true"
-                className="transition-transform duration-150 ease-out-expo motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                className="btn-icon-up-right"
               />
             </button>
           </div>

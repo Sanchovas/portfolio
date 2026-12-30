@@ -29,8 +29,8 @@
   --color-accent-fixed: #c8a57f; /* accent for always-dark surfaces */
   --color-on-accent: #171717; /* text/icons on accent fills, 4.51:1 on accent */
 
-  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
-  --motion-enter: 550ms;
+  --ease-interactive: cubic-bezier(0.2, 0.65, 0.3, 1);
+  --motion-enter: 300ms;
 
   /* Typography scale (fluid headings, fixed UI text) */
   --text-display: clamp(4rem, 8vw, 5.5rem);
@@ -131,6 +131,10 @@
     outline-offset: 3px;
   }
 
+  [data-pointer-input] :is(section, footer)[id][tabindex="-1"]:focus {
+    outline: none;
+  }
+
   a,
   button,
   input {
@@ -190,7 +194,7 @@
     white-space: nowrap;
     cursor: pointer;
     transition-property: background-color, color, border-color, transform, box-shadow;
-    @apply duration-150 ease-out-expo;
+    @apply duration-250 ease-interactive;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -241,8 +245,18 @@
     color: #ffffff;
   }
 
+  .btn-icon-up-right {
+    @apply transition-transform duration-250 ease-interactive;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .btn:hover .btn-icon-up-right {
+      translate: 2px -2px;
+    }
+  }
+
   .icon-btn {
-    @apply grid shrink-0 place-items-center border border-line-interactive bg-paper/60 text-ink transition-colors duration-150 ease-out-expo hover:border-ink hover:bg-paper;
+    @apply grid shrink-0 place-items-center border border-line-interactive bg-paper/60 text-ink transition-colors duration-250 ease-interactive hover:border-ink hover:bg-paper;
   }
 
   .icon-btn-plain {
@@ -266,7 +280,7 @@
     letter-spacing: 0;
     white-space: nowrap;
     color: var(--color-muted);
-    @apply transition-colors duration-150 ease-out-expo;
+    @apply transition-colors duration-250 ease-interactive;
   }
 
   .nav-link::after {
@@ -279,7 +293,7 @@
     background: var(--color-accent);
     transform: scaleX(0);
     transform-origin: right;
-    @apply transition-transform duration-150 ease-out-expo;
+    @apply transition-transform duration-250 ease-interactive;
   }
 
   .nav-link:hover,
@@ -295,7 +309,7 @@
 
   .lift {
     transition-property: transform, box-shadow, border-color;
-    @apply duration-250 ease-out-expo;
+    @apply duration-250 ease-interactive;
   }
 
   @media (hover: hover) {
@@ -430,11 +444,10 @@
   @media screen and (prefers-reduced-motion: no-preference) {
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
+      transform: translateY(8px);
       transition-property: opacity, transform;
       transition-duration: var(--motion-enter);
-      transition-timing-function: var(--ease-out-expo);
-      transition-delay: var(--reveal-delay, 0ms);
+      transition-timing-function: var(--ease-interactive);
     }
 
     .reveal.is-visible,
@@ -448,15 +461,15 @@
     }
 
     .price-pop {
-      animation: price-pop 180ms var(--ease-out-expo);
+      animation: price-pop 200ms var(--ease-interactive);
     }
 
     .modal-backdrop {
-      animation: modal-fade 250ms var(--ease-out-expo);
+      animation: modal-fade 250ms var(--ease-interactive);
     }
 
     .modal-panel {
-      animation: modal-rise 250ms var(--ease-out-expo);
+      animation: modal-rise 250ms var(--ease-interactive);
     }
   }
 
@@ -495,7 +508,7 @@
     background: var(--color-ink);
     box-shadow: 0 0 0 1px var(--color-ink);
     transition-property: background-color, transform, box-shadow;
-    @apply duration-150 ease-out-expo;
+    @apply duration-250 ease-interactive;
   }
 
   .range-input:hover::-webkit-slider-thumb {
@@ -534,7 +547,7 @@
     background: var(--color-ink);
     box-shadow: 0 0 0 1px var(--color-ink);
     transition-property: background-color, transform, box-shadow;
-    @apply duration-150 ease-out-expo;
+    @apply duration-250 ease-interactive;
   }
 
   .range-input:hover::-moz-range-thumb {
@@ -561,8 +574,8 @@
 
 @keyframes price-pop {
   from {
-    opacity: 0.35;
-    transform: translateY(4px);
+    opacity: 0.75;
+    transform: translateY(2px);
   }
   to {
     opacity: 1;
@@ -578,7 +591,7 @@
 
 @keyframes modal-rise {
   from {
-    transform: translateY(14px) scale(0.985);
+    transform: translateY(8px);
   }
 }
 

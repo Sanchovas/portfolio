@@ -33,7 +33,7 @@ export default function Advantages() {
             {Object.entries(services.items).map(([key, { title, description }]) => (
               <li
                 key={key}
-                className="grid gap-2 py-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-baseline sm:gap-6 sm:py-6"
+                className="grid gap-2 py-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-start sm:gap-6 sm:py-6"
               >
                 <h3 className="text-h3 text-ink">{title}</h3>
                 <p className="text-body text-muted">{description}</p>

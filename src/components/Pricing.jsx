@@ -2,7 +2,7 @@ import { ArrowUpRight, Check } from 'lucide-react';
 import { useApp } from '../lib/app-context';
 import Reveal from './Reveal';
 
-const startingPrices = { landing: 30_000, corporate: 50_000, catalog: 65_000 };
+const startingPrices = { landing: 25_000, corporate: 40_000, catalog: 50_000 };
 const priceFormat = { style: 'currency', currency: 'RUB', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 };
 
 export default function Pricing() {
@@ -63,9 +63,9 @@ export default function Pricing() {
 
       <Reveal className="mt-4 grid gap-5 border-t border-line-strong bg-sand p-card-sm lg:grid-cols-3 lg:gap-grid">
         <h3 className="text-h3 text-ink">{pricing.includedTitle}</h3>
-        <ul role="list" className="grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:col-span-2">
+        <ul role="list" className="space-y-6 gap-x-6 sm:columns-2 lg:col-span-2">
           {pricing.includedItems.map((item) => (
-            <li key={item} className="flex items-start gap-2.5 text-small text-ink">
+            <li key={item} className="flex break-inside-avoid items-start gap-2.5 text-small text-ink">
               <Check size={16} strokeWidth={2} className="mt-0.5 shrink-0 text-accent-dark" aria-hidden="true" />
               {item}
             </li>
@@ -86,12 +86,12 @@ export default function Pricing() {
       </Reveal>
 
       <div className="mt-6 flex justify-end">
-        <a href="#contact" className="btn btn-primary group w-full sm:w-auto">
+        <a href="#contact" className="btn btn-primary w-full sm:w-auto">
           {pricing.cta}
           <ArrowUpRight
             size={16}
             aria-hidden="true"
-            className="transition-transform duration-150 ease-out-expo motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+            className="btn-icon-up-right"
           />
         </a>
       </div>

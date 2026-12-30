@@ -36,7 +36,7 @@ function ThemeToggle() {
   const { theme, toggleTheme, t } = useApp();
   const isDark = theme === 'dark';
   const label = isDark ? t.ui.themeToLight : t.ui.themeToDark;
-  const iconClass = 'col-start-1 row-start-1 transition-[opacity,rotate,scale] duration-150 ease-out-expo';
+  const iconClass = 'col-start-1 row-start-1 transition-[opacity,rotate,scale] duration-250 ease-interactive';
 
   return (
     <IconButton
@@ -68,17 +68,17 @@ function LangSwitch() {
       onClick={() => setLang(lang === 'ru' ? 'en' : 'ru')}
       aria-description={`${t.ui.langLabel}. ${t.ui.currentLanguage(lang.toUpperCase())}`}
       title={t.ui.langLabel}
-      className="relative flex h-10 shrink-0 cursor-pointer items-center border border-line-interactive bg-paper/60 p-0.5 transition-colors duration-150 ease-out-expo hover:border-ink hover:bg-paper focus-visible:z-10"
+      className="relative flex h-10 shrink-0 cursor-pointer items-center border border-line-interactive bg-paper/60 p-0.5 transition-colors duration-250 ease-interactive hover:border-ink hover:bg-paper focus-visible:z-10"
     >
       <span className="relative flex h-full items-center">
         <span
           aria-hidden="true"
-          className={`absolute inset-y-0 left-0 w-1/2 bg-ink transition-[translate,background-color] duration-150 ease-out-expo ${lang === 'en' ? 'translate-x-full' : 'translate-x-0'}`}
+          className={`absolute inset-y-0 left-0 w-1/2 bg-ink transition-[translate,background-color] duration-250 ease-interactive ${lang === 'en' ? 'translate-x-full' : 'translate-x-0'}`}
         />
         {LANGS.map((code) => (
           <span
             key={code}
-            className={`mono-label relative grid h-full w-[27px] place-items-center leading-none transition-colors duration-150 ease-out-expo max-[359px]:w-[23px] ${
+            className={`mono-label relative grid h-full w-[27px] place-items-center leading-none transition-colors duration-250 ease-interactive max-[359px]:w-[23px] ${
               code === lang ? 'text-canvas' : 'text-muted'
             }`}
           >
@@ -192,7 +192,7 @@ export default function Header({ menuOpen, setMenuOpen }) {
                   <ArrowUpRight
                     size={20}
                     aria-hidden="true"
-                    className="text-muted-light transition-[translate,color] duration-150 ease-out-expo motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 group-hover:text-accent"
+                    className="text-muted-light transition-[translate,color] duration-250 ease-interactive motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 group-hover:text-accent"
                   />
                 </a>
               </li>
@@ -268,15 +268,15 @@ export default function Header({ menuOpen, setMenuOpen }) {
               >
                 <path
                   d="M3 10h14"
-                  className={`origin-center transition-transform duration-150 ease-out-expo ${menuOpen ? 'rotate-45' : '-translate-y-[5px]'}`}
+                  className={`origin-center transition-transform duration-250 ease-interactive ${menuOpen ? 'rotate-45' : '-translate-y-[5px]'}`}
                 />
                 <path
                   d="M3 10h14"
-                  className={`transition-opacity duration-150 ease-out-expo ${menuOpen ? 'opacity-0' : 'opacity-100'}`}
+                  className={`transition-opacity duration-250 ease-interactive ${menuOpen ? 'opacity-0' : 'opacity-100'}`}
                 />
                 <path
                   d="M3 10h14"
-                  className={`origin-center transition-transform duration-150 ease-out-expo ${menuOpen ? '-rotate-45' : 'translate-y-[5px]'}`}
+                  className={`origin-center transition-transform duration-250 ease-interactive ${menuOpen ? '-rotate-45' : 'translate-y-[5px]'}`}
                 />
               </svg>
             </IconButton>

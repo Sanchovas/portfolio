@@ -25,12 +25,12 @@ export default function Hero() {
             </p>
 
             <div className="hero-actions flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-6">
-              <a href="#contact" className="btn btn-primary group px-4 sm:px-5">
+              <a href="#contact" className="btn btn-primary px-4 sm:px-5">
                 {h.ctaPrimary}
                 <ArrowUpRight
                   size={17}
                   aria-hidden="true"
-                  className="transition-transform duration-150 ease-out-expo motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+                  className="btn-icon-up-right"
                 />
               </a>
               <a href="#work" className="nav-link group inline-flex min-h-11 items-center gap-2">
@@ -38,7 +38,7 @@ export default function Hero() {
                 <ArrowDown
                   size={15}
                   aria-hidden="true"
-                  className="text-accent-dark transition-transform duration-150 ease-out-expo motion-safe:group-hover:translate-y-0.5"
+                  className="text-accent-dark transition-transform duration-250 ease-interactive motion-safe:group-hover:translate-y-0.5"
                 />
               </a>
             </div>
