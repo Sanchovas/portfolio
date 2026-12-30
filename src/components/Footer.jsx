@@ -4,13 +4,19 @@ import { GITHUB_URL, NAV_LINKS, TELEGRAM_URL } from '../lib/constants';
 import BrandLogo from './BrandLogo';
 import Reveal from './Reveal';
 
-export default function Footer() {
+export default function Footer({ inert }) {
   const { t } = useApp();
   const f = t.footer;
   const year = new Date().getFullYear();
 
   return (
-    <footer id="contact" tabIndex={-1} className="dark border-t border-accent bg-canvas text-ink">
+    <footer
+      id="contact"
+      tabIndex={-1}
+      inert={inert}
+      aria-hidden={inert || undefined}
+      className="dark border-t border-accent bg-canvas text-ink"
+    >
       <div className="wrap">
         <Reveal
           as="section"

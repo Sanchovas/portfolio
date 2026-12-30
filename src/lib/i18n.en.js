@@ -45,8 +45,8 @@ export const en = {
     demoLabel: 'Interactive demo',
     formAria: 'Kitchen layout',
     layouts: { linear: 'Linear', corner: 'L-shaped', u: 'U-shaped' },
-    planLabel: 'Plan · top view',
-    scale: 'Scale 1:20',
+    planLabel: 'Top view',
+    scale: 'Not to scale',
     planSr: (layout, length) => `Kitchen plan: ${layout}, length ${length}`,
     lengthLabel: 'Counter run length',
     totalLengthLabel: 'Total length',
@@ -199,7 +199,7 @@ export const en = {
     steps: {
       discussion: {
         title: 'Discussion',
-        text: 'We define your business goals, the features you need, and the structure of the site.',
+        text: 'We define your business goals, the features you need, and the structure of the site. You provide the materials, and I help with the copy.',
       },
       prototype: {
         title: 'Free prototype',
@@ -264,7 +264,7 @@ export const en = {
       },
       revisions: {
         question: 'How many revisions are included?',
-        answer: 'We agree on the number and scope of revisions for your project before development begins.',
+        answer: 'We agree on the number and scope of revisions and record them in the project specification before development. Bug fixes do not count as revision rounds.',
       },
       subscription: {
         question: 'Do I have to pay the developer every month?',

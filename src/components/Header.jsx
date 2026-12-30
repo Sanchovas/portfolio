@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowDown, ArrowUpRight, Moon, Sun } from 'lucide-react';
 import { useApp } from '../lib/app-context';
@@ -90,9 +90,8 @@ function LangSwitch() {
   );
 }
 
-export default function Header() {
+export default function Header({ menuOpen, setMenuOpen }) {
   const { t } = useApp();
-  const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef(null);
   const menuPanelRef = useRef(null);
   const menuButtonRef = useRef(null);
@@ -117,7 +116,7 @@ export default function Header() {
     return () => document.removeEventListener('focusin', keepFocusVisible);
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!menuOpen) return undefined;
 
     const desktop = window.matchMedia('(min-width: 1200px)');
@@ -127,8 +126,8 @@ export default function Header() {
 
     const closeOnDesktop = () => {
       if (!desktop.matches) return;
-      if (menuPanelRef.current?.contains(document.activeElement) ||
-          document.activeElement === menuButtonRef.current) {
+      const active = document.activeElement;
+      if (menuPanelRef.current?.contains(active) || active === menuButtonRef.current || active === document.body) {
         headerRef.current?.querySelector('nav a')?.focus({ preventScroll: true });
       }
       setMenuOpen(false);
@@ -166,7 +165,7 @@ export default function Header() {
       desktop.removeEventListener('change', closeOnDesktop);
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [menuOpen]);
+  }, [menuOpen, setMenuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -248,7 +247,10 @@ export default function Header() {
 
             <IconButton
               ref={menuButtonRef}
-              onClick={() => setMenuOpen(!menuOpen)}
+              onClick={() => {
+                if (menuOpen) menuButtonRef.current?.focus({ preventScroll: true });
+                setMenuOpen(!menuOpen);
+              }}
               className={`${headerIconButton} min-[1200px]:hidden`}
               label={menuOpen ? t.header.closeMenu : t.header.openMenu}
               aria-expanded={menuOpen}

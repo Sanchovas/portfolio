@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import AboutProcess from './components/AboutProcess';
 import Advantages from './components/Advantages';
 import Footer from './components/Footer';
@@ -9,6 +9,7 @@ import { useApp } from './lib/app-context';
 
 export default function App() {
   const { t, lang } = useApp();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const hash = window.location.hash;
@@ -61,21 +62,29 @@ export default function App() {
     <>
       <a
         href="#main-content"
+        inert={menuOpen}
+        aria-hidden={menuOpen || undefined}
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:border focus:border-ink focus:bg-paper focus:px-4 focus:py-3 focus:text-small focus:font-semibold focus:text-ink"
       >
         {t.ui.skip}
       </a>
 
-      <Header />
+      <Header menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
 
-      <main id="main-content" tabIndex={-1} className="focus:outline-none">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        inert={menuOpen}
+        aria-hidden={menuOpen || undefined}
+        className="focus:outline-none"
+      >
         <Hero />
         <Portfolio />
         <Advantages />
         <AboutProcess />
       </main>
 
-      <Footer />
+      <Footer inert={menuOpen} />
     </>
   );
 }

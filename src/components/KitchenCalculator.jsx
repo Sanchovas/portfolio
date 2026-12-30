@@ -83,7 +83,9 @@ function Sink({ x, y, width = 28, height = 22 }) {
   );
 }
 
-function DimensionH({ x1, x2, y, label, labelY }) {
+const dimensionLabel = 'font-mono text-[21px] min-[480px]:text-[14px]';
+
+function DimensionH({ x1, x2, y, label }) {
   return (
     <g fill="none" stroke="var(--plan-accent)" strokeWidth="1">
       <line x1={x1} y1={y} x2={x2} y2={y} />
@@ -91,12 +93,12 @@ function DimensionH({ x1, x2, y, label, labelY }) {
       <line x1={x2} y1={y - 4} x2={x2} y2={y + 4} />
       <text
         x={(x1 + x2) / 2}
-        y={labelY}
+        y={y}
+        dy="0.9em"
         textAnchor="middle"
         fill="var(--plan-dim)"
         stroke="none"
-        className="font-mono"
-        fontSize="14"
+        className={dimensionLabel}
         fontWeight="600"
         letterSpacing="0.05em"
       >
@@ -115,14 +117,14 @@ function DimensionV({ x, y1, y2, label }) {
       <line x1={x - 4} y1={y2} x2={x + 4} y2={y2} />
       {label ? (
         <text
-          x={x + 13}
+          x={x}
           y={mid}
+          dy="0.9em"
           textAnchor="middle"
-          transform={`rotate(-90 ${x + 13} ${mid})`}
+          transform={`rotate(-90 ${x} ${mid})`}
           fill="var(--plan-dim)"
           stroke="none"
-          className="font-mono"
-          fontSize="14"
+          className={dimensionLabel}
           fontWeight="600"
           letterSpacing="0.05em"
         >
@@ -213,7 +215,7 @@ function KitchenPlan({ layoutId, length, label, cornerLabels, perimeterLabel }) 
               stroke="var(--plan-accent)"
               strokeWidth="1.8"
             />
-            <DimensionH x1={innerStart} x2={innerEnd} y={124} label={label} labelY={139} />
+            <DimensionH x1={innerStart} x2={innerEnd} y={124} label={label} />
           </>
         );
       })()}
@@ -298,7 +300,6 @@ function KitchenPlan({ layoutId, length, label, cornerLabels, perimeterLabel }) 
               x2={topRunEnd}
               y={legBottom - 16}
               label={cornerLabels.bottom}
-              labelY={legBottom - 4}
             />
             <DimensionV x={topEnd + 24} y1={46} y2={legBottom} label={cornerLabels.side} />
           </>
@@ -389,7 +390,7 @@ function KitchenPlan({ layoutId, length, label, cornerLabels, perimeterLabel }) 
               stroke="var(--plan-accent)"
               strokeWidth="1.8"
             />
-            <DimensionH x1={58} x2={382} y={150} label={perimeterLabel} labelY={163} />
+            <DimensionH x1={58} x2={382} y={146} label={perimeterLabel} />
           </>
         );
       })()}
@@ -509,12 +510,10 @@ export default function KitchenCalculator() {
 
           {/* Чертеж */}
           <div className="plan-canvas relative mt-3 h-[132px] overflow-hidden rounded-[2px] bg-drafting">
-            <span className="mono-label pointer-events-none absolute left-3 top-2.5 z-10 text-muted">
-              {c.planLabel}
-            </span>
-            <span className="mono-label pointer-events-none absolute right-3 top-2.5 z-10 text-muted">
-              {c.scale}
-            </span>
+            <div className="pointer-events-none absolute inset-x-3 top-2.5 z-10 flex justify-between gap-2 text-muted">
+              <span className="mono-label">{c.planLabel}</span>
+              <span className="mono-label">{c.scale}</span>
+            </div>
             <KitchenPlan
               layoutId={layoutId}
               length={length}

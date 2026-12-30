@@ -29,17 +29,15 @@ export default function CalculatorModal({ estimate, onClose }) {
 
       if (event.key !== 'Tab' || !dialogRef.current) return;
 
-      const focusable = dialogRef.current.querySelectorAll('button, textarea, a[href]');
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
+      // WebKit can skip dialog controls in its default Tab order. Move focus on every Tab.
+      const controls = [...dialogRef.current.querySelectorAll('button, textarea, a[href]')];
+      const current = controls.indexOf(document.activeElement);
+      const next = current === -1
+        ? (event.shiftKey ? controls.at(-1) : controls[0])
+        : controls[(current + (event.shiftKey ? -1 : 1) + controls.length) % controls.length];
 
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
+      event.preventDefault();
+      next.focus();
     };
 
     window.addEventListener('keydown', onKeyDown);
