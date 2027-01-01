@@ -5,7 +5,7 @@ Single-page personal portfolio (React 19 + Vite 8 + Tailwind CSS v4), RU by defa
 ## Commands
 
 - `npm run dev` — Vite dev server
-- `npm run build` — production build into `dist/` (git-ignored). GitHub Actions builds with `--base=/portfolio/` and publishes `dist/` to GitHub Pages on pushes to `main`.
+- `npm run build` — production build into `dist/` (git-ignored). GitHub Actions uses Vite's root base (`/`) and publishes `dist/` to GitHub Pages for `https://moryganov.ru/` on pushes to `main`.
 - `npm run preview` — serve the built site
 - No lint/typecheck/test scripts exist. `npm run build` is the only automated check; verify UI changes manually in both themes and both languages.
 - In this environment PowerShell blocks `npm.ps1` (`UnauthorizedAccess`); use `npm.cmd run ...` instead.

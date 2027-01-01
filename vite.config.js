@@ -2,9 +2,10 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-const siteUrl = 'https://sanchovas.github.io/portfolio/';
+const siteUrl = 'https://moryganov.ru/';
 
 export default defineConfig({
+  base: '/',
   plugins: [
     react(),
     tailwindcss(),
