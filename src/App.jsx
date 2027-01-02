@@ -1,13 +1,21 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import AboutProcess from './components/AboutProcess';
 import Advantages from './components/Advantages';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Portfolio from './components/Portfolio';
-import { useApp } from './lib/app-context';
+import { AppProvider, useApp } from './lib/app-context';
 
-export default function App() {
+export default function App({ initialYear }) {
+  return (
+    <AppProvider>
+      <Page initialYear={initialYear} />
+    </AppProvider>
+  );
+}
+
+function Page({ initialYear }) {
   const { t, lang } = useApp();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -54,7 +62,7 @@ export default function App() {
     return () => { active = false; };
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.title = t.meta.title;
 
     const description = document.querySelector('meta[name="description"]');
@@ -99,7 +107,7 @@ export default function App() {
         <AboutProcess />
       </main>
 
-      <Footer inert={menuOpen} />
+      <Footer inert={menuOpen} initialYear={initialYear} />
     </>
   );
 }

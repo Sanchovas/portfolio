@@ -1,7 +1,9 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { normalizeLang, readStoredLang, translations } from './i18n';
+import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState } from 'react';
+import { DEFAULT_LANG, normalizeLang, readStoredLang, translations } from './i18n';
+import { THEME_COLORS } from './constants';
 
 const AppContext = createContext(null);
+const defaultPreferences = { theme: 'light', lang: DEFAULT_LANG };
 
 function readTheme() {
   if (typeof window === 'undefined') return 'light';
@@ -15,40 +17,43 @@ function readTheme() {
 }
 
 export function AppProvider({ children }) {
-  const [theme, setTheme] = useState(readTheme);
-  const [lang, setLangState] = useState(readStoredLang);
+  const [preferences, setPreferences] = useState(null);
+  const { theme, lang } = preferences ?? defaultPreferences;
+  const ready = preferences !== null;
 
-  useEffect(() => {
+  // The prerender and the first hydration render must use the same preferences.
+  useLayoutEffect(() => {
+    setPreferences({ theme: readTheme(), lang: readStoredLang() });
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!preferences) return;
+    const { theme, lang } = preferences;
     const root = document.documentElement;
     root.classList.toggle('dark', theme === 'dark');
     root.style.colorScheme = theme;
+    root.lang = lang;
 
     try {
       window.localStorage.setItem('portfolio-theme', theme);
+      window.localStorage.setItem('portfolio-lang', lang);
     } catch {
       /* ignore */
     }
 
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#141414' : '#F7F6F2');
-  }, [theme]);
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-
-    try {
-      window.localStorage.setItem('portfolio-lang', lang);
-    } catch {
-      /* ignore */
-    }
-  }, [lang]);
+    if (themeColor) themeColor.setAttribute('content', THEME_COLORS[theme]);
+  }, [preferences]);
 
   const toggleTheme = useCallback(() => {
-    setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
+    setPreferences((current) => {
+      const { theme, lang } = current ?? defaultPreferences;
+      return { theme: theme === 'dark' ? 'light' : 'dark', lang };
+    });
   }, []);
 
   const setLang = useCallback((next) => {
-    setLangState(normalizeLang(next));
+    setPreferences((current) => ({ ...(current ?? defaultPreferences), lang: normalizeLang(next) }));
   }, []);
 
   const value = useMemo(
@@ -56,10 +61,11 @@ export function AppProvider({ children }) {
       theme,
       toggleTheme,
       lang,
+      ready,
       setLang,
       t: translations[lang],
     }),
-    [theme, toggleTheme, lang, setLang],
+    [theme, toggleTheme, lang, ready, setLang],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

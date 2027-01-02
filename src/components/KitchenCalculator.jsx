@@ -399,7 +399,7 @@ function KitchenPlan({ layoutId, length, label, cornerLabels, perimeterLabel }) 
 }
 
 export default function KitchenCalculator() {
-  const { t, lang } = useApp();
+  const { t, lang, ready } = useApp();
   const [layoutId, setLayoutId] = useState('linear');
   const [length, setLength] = useState(3.2);
   const [heightId, setHeightId] = useState('standard');
@@ -494,6 +494,7 @@ export default function KitchenCalculator() {
                   key={id}
                   type="button"
                   aria-pressed={active}
+                  disabled={!ready}
                   onClick={() => selectLayout(id)}
                   className={`flex h-9 items-center justify-center gap-1.5 rounded-[1px] px-1 text-caption font-medium leading-none transition-colors duration-250 ease-interactive xl:text-small ${
                     active
@@ -543,6 +544,7 @@ export default function KitchenCalculator() {
               max={layout.max}
               step="0.1"
               value={length}
+              disabled={!ready}
               onChange={(event) => setLength(Number.parseFloat(event.target.value))}
               className="range-input mt-1.5"
               style={{ '--fill': `${fillPercent}%` }}
@@ -583,6 +585,7 @@ export default function KitchenCalculator() {
                     key={item.id}
                     type="button"
                     aria-pressed={active}
+                    disabled={!ready}
                     onClick={() => setHeightId(item.id)}
                     className={`h-8 rounded-[1px] px-1 text-caption font-medium leading-none transition-colors duration-250 ease-interactive sm:text-small ${
                       active
@@ -614,6 +617,7 @@ export default function KitchenCalculator() {
                     key={item.id}
                     type="button"
                     aria-pressed={active}
+                    disabled={!ready}
                     onClick={() => setFacadeId(item.id)}
                     className={`h-9 rounded-[1px] border px-1 text-caption font-medium transition-colors duration-250 ease-interactive sm:text-small ${
                       active
@@ -637,6 +641,7 @@ export default function KitchenCalculator() {
                   key={addon.id}
                   type="button"
                   aria-pressed={active}
+                  disabled={!ready}
                   onClick={() => toggleAddon(addon.id)}
                   className={`flex items-center gap-2.5 rounded-[2px] border px-3 py-2.5 text-left transition-colors duration-250 ease-interactive ${
                     active
@@ -688,6 +693,7 @@ export default function KitchenCalculator() {
             <button
               ref={ctaRef}
               type="button"
+              disabled={!ready}
               onClick={() => setModalOpen(true)}
               aria-haspopup="dialog"
               className="btn btn-outline w-full px-4 min-[480px]:w-auto"

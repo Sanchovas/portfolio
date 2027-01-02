@@ -1,3 +1,5 @@
+export const THEME_COLORS = { light: '#F7F6F2', dark: '#141414' };
+
 export const TELEGRAM_HANDLE = 'Moryganov';
 export const TELEGRAM_URL = 'https://t.me/Moryganov';
 

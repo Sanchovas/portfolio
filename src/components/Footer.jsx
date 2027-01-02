@@ -1,13 +1,17 @@
+import { useLayoutEffect, useState } from 'react';
 import { ArrowUp, Send } from 'lucide-react';
 import { useApp } from '../lib/app-context';
 import { NAV_LINKS, TELEGRAM_URL } from '../lib/constants';
 import BrandLogo from './BrandLogo';
 import Reveal from './Reveal';
 
-export default function Footer({ inert }) {
+export default function Footer({ inert, initialYear }) {
   const { t } = useApp();
   const f = t.footer;
-  const year = new Date().getFullYear();
+  const [year, setYear] = useState(initialYear);
+  useLayoutEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
 
   return (
     <footer
@@ -56,7 +60,7 @@ export default function Footer({ inert }) {
             <span className="text-small font-semibold">{t.brand.name}</span>
           </a>
 
-          <nav aria-label={f.navAria} className="lg:justify-self-center">
+          <nav id="footer-navigation" tabIndex={-1} aria-label={f.navAria} className="scroll-mt-24 lg:justify-self-center">
             <ul className="flex flex-wrap gap-x-5 gap-y-1">
               {NAV_LINKS.map((item) => (
                 <li key={item.href}>

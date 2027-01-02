@@ -25,19 +25,17 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
       (function () {
+        var root = document.documentElement;
+        var theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         try {
-          var theme = localStorage.getItem('portfolio-theme');
-          if (!theme) {
-            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-          }
-          if (theme === 'dark') document.documentElement.classList.add('dark');
-          document.documentElement.style.colorScheme = theme;
-
-          var lang = localStorage.getItem('portfolio-lang');
-          if (lang === 'ru' || lang === 'en') document.documentElement.lang = lang;
+          var storedTheme = localStorage.getItem('portfolio-theme');
+          if (storedTheme === 'light' || storedTheme === 'dark') theme = storedTheme;
         } catch (error) {
           /* no-op */
         }
+        root.classList.toggle('dark', theme === 'dark');
+        root.style.colorScheme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#141414' : '#F7F6F2';
       })();
     </script>
     <title>Александр — сайты для мебели, ремонта и строительства</title>

@@ -1,23 +1,26 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 
 export default function Reveal({ as: Tag = 'div', className = '', children, ...rest }) {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(() => typeof IntersectionObserver !== 'function');
+  const [pending, setPending] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = ref.current;
     if (!node) return undefined;
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || typeof IntersectionObserver !== 'function') {
-      setVisible(true);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        typeof IntersectionObserver !== 'function' ||
+        node.getBoundingClientRect().top < window.innerHeight) {
       return undefined;
     }
 
+    // Keep prerendered content already in view visible during hydration.
+    setPending(true);
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setVisible(true);
+            setPending(false);
             observer.unobserve(entry.target);
           }
         });
@@ -31,7 +34,7 @@ export default function Reveal({ as: Tag = 'div', className = '', children, ...r
   return (
     <Tag
       ref={ref}
-      className={`reveal ${visible ? 'is-visible' : ''} ${className}`}
+      className={`reveal ${pending ? 'is-pending' : ''} ${className}`}
       {...rest}
     >
       {children}

@@ -33,7 +33,7 @@ function Logo({ onClick }) {
 }
 
 function ThemeToggle() {
-  const { theme, toggleTheme, t } = useApp();
+  const { theme, toggleTheme, t, ready } = useApp();
   const isDark = theme === 'dark';
   const label = isDark ? t.ui.themeToLight : t.ui.themeToDark;
   const iconClass = 'col-start-1 row-start-1 transition-[opacity,rotate,scale] duration-250 ease-interactive';
@@ -41,30 +41,35 @@ function ThemeToggle() {
   return (
     <IconButton
       onClick={toggleTheme}
-      label={label}
-      title={label}
+      disabled={!ready}
+      title={ready ? label : undefined}
       className={`${headerIconButton} relative focus-visible:z-10 max-sm:border-l-0`}
     >
+      <span className="sr-only">
+        <span className="dark:hidden">{t.ui.themeToDark}</span>
+        <span className="hidden dark:inline">{t.ui.themeToLight}</span>
+      </span>
       <Sun
         size={16}
         aria-hidden="true"
-        className={`${iconClass} ${isDark ? 'rotate-0 scale-100 opacity-100' : '-rotate-45 scale-75 opacity-0'}`}
+        className={`${iconClass} -rotate-45 scale-75 opacity-0 dark:rotate-0 dark:scale-100 dark:opacity-100`}
       />
       <Moon
         size={16}
         aria-hidden="true"
-        className={`${iconClass} ${isDark ? 'rotate-45 scale-75 opacity-0' : 'rotate-0 scale-100 opacity-100'}`}
+        className={`${iconClass} rotate-0 scale-100 opacity-100 dark:rotate-45 dark:scale-75 dark:opacity-0`}
       />
     </IconButton>
   );
 }
 
 function LangSwitch() {
-  const { lang, setLang, t } = useApp();
+  const { lang, setLang, t, ready } = useApp();
 
   return (
     <button
       type="button"
+      disabled={!ready}
       onClick={() => setLang(lang === 'ru' ? 'en' : 'ru')}
       aria-description={`${t.ui.langLabel}. ${t.ui.currentLanguage(lang.toUpperCase())}`}
       title={t.ui.langLabel}
@@ -91,7 +96,7 @@ function LangSwitch() {
 }
 
 export default function Header({ menuOpen, setMenuOpen }) {
-  const { t } = useApp();
+  const { t, ready } = useApp();
   const headerRef = useRef(null);
   const menuPanelRef = useRef(null);
   const menuButtonRef = useRef(null);
@@ -245,15 +250,24 @@ export default function Header({ menuOpen, setMenuOpen }) {
               <ArrowDown size={14} aria-hidden="true" />
             </a>
 
-            <IconButton
+            <a
               ref={menuButtonRef}
-              onClick={() => {
+              href="#footer-navigation"
+              role={ready ? 'button' : undefined}
+              onClick={(event) => {
+                if (!ready) return;
+                event.preventDefault();
                 if (menuOpen) menuButtonRef.current?.focus({ preventScroll: true });
                 setMenuOpen(!menuOpen);
               }}
-              className={`${headerIconButton} min-[1200px]:hidden`}
-              label={menuOpen ? t.header.closeMenu : t.header.openMenu}
-              aria-expanded={menuOpen}
+              onKeyDown={(event) => {
+                if (!ready || event.key !== ' ') return;
+                event.preventDefault();
+                if (!event.repeat) event.currentTarget.click();
+              }}
+              className={`icon-btn ${headerIconButton} min-[1200px]:hidden`}
+              aria-label={ready ? (menuOpen ? t.header.closeMenu : t.header.openMenu) : t.footer.navAria}
+              aria-expanded={ready ? menuOpen : undefined}
               aria-controls={menuOpen ? 'mobile-menu' : undefined}
             >
               <svg
@@ -279,7 +293,7 @@ export default function Header({ menuOpen, setMenuOpen }) {
                   className={`origin-center transition-transform duration-250 ease-interactive ${menuOpen ? '-rotate-45' : 'translate-y-[5px]'}`}
                 />
               </svg>
-            </IconButton>
+            </a>
           </div>
         </div>
       </header>
